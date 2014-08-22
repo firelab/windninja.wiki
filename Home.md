@@ -1,4 +1,4 @@
-WindNinja
+[[WindNinja]]
 =========
 
 * [[Frequently Asked Questions]]
