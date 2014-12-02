@@ -20,12 +20,12 @@ What is the difference between [[WindNinja]] and [WindWizard](http://www.firelab
 
 There many differences between the 2 models.  One of the major differences is in the physics simulated.  WindWizard accounts for both conservation of mass and conservation of momentum, while [[WindNinja]] only includes conservation of mass.  The effect of not including conservation of momentum in the simulation in [[WindNinja]] is mainly that accuracy is reduced on the lee sides of hills/mountains.  [[WindNinja]] cannot account for eddies downwind of hills/mountains.  Another difference in physics between the 2 models is that [[WindNinja]] includes a diurnal flow contribution, but WindWizard doesn't.  The diurnal flow contribution is most important when the ambient wind is slow.  The differences in physics between the two models also lead to other differences, most notably simulation time.  [[WindNinja]] runs typically take 10 seconds to run, while WindWizard runs take 1-2 hours.  Another difference is cost.  [[WindNinja]] is free, and WindWizard costs $950 since it is sold by a commercial company.
 
-Is [[WindNinja]] faster than [WindWizard](http://www.firelab.org/project/windwizard) How much?
+Is [[WindNinja]] faster than [WindWizard](http://www.firelab.org/project/windwizard)? How much?
 ----------------------------------------------------------------------------------------------
  
 [[WindNinja]] is MUCH faster than WindWizard.  A typical WindWizard run might take 1-2 hours, while a typical [[WindNinja]] run should be in the 8-45 second range.
 
-How do I view [[WindNinja]] ouputs?
+How do I view [[WindNinja]] outputs?
 -----------------------------------
 
 There are several ways to view [[WindNinja]] outputs.  Probably the most convenient is to use Google Earth and [[WindNinja]]'s KMZ output file (*.kmz).  Another way, if you have a FARSITE landscape file (*.lcp), is to use FlamMap with [[WindNinja]]'s fire behavior output files (*.asc).  Last, you could use a GIS such as ArcView or ArcMap with [[WindNinja]]'s shape file output files (*.shp, *.shx, *.dbf).  Instructions for plotting wind vectors using ArcView and ArcMap can be found within the help menu of WindNinja.
@@ -97,7 +97,14 @@ Because of how [[WindNinja]] simulates momentum, it cannot capture eddies (rever
 How should I cite the model in a publication?
 ---------------------------------------------
  
-We are in the middle of finishing up and submitting a journal paper, but that is a few months off...  For now the best is probably Jason Forthofer's thesis paper:
+The best peer-reviewed reference is:
+
+Forthofer, J.M., Butler, B.W., Wagenbrenner, N.S., 2014. A comparison of three approaches for simulating fine-scale surface winds in support of wildland fire management. Part I. Model formulation and comparison against measurements. International Journal of Wildland Fire. 23:982-994. 
+
+It is available [here]
+(http://www.fs.fed.us/rm/pubs_other/rmrs_2014_forthofer_j001.pdf).
+
+Additional details can be found in:
 
 Forthofer JM (2007) Modeling wind in complex terrain for use in fire spread prediction (thesis). Colorado State University.
 
