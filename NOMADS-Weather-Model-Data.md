@@ -8,7 +8,7 @@
 
 * `NOMADS_ENABLE_ASYNC` Allow multiple connections for download.  This can provide substantial speed up.  The default implementation attempts to download 4 files at a time.  This can be modified using `NOMADS_THREAD_COUNT` at runtime.  If this option is disabled, only one file is fetched at a time.
 
-* `NOMADS_ENABLE_3D` Attempt to use three-dimensional intialization data.  Alpha at best.  Not recommended.
+* `NOMADS_ENABLE_3D` Attempt to use three-dimensional initalization data.  Alpha at best.  Not recommended.
 
 * `NOMADS_EXPER_FORECASTS` Enable some forecasts that may not work under the current implementation.  NARR and RTMA almost fit, but don't with the current organization.  Primarily a debugging tool.  Not recommended.
 
