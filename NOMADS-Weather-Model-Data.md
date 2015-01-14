@@ -26,3 +26,9 @@ will override the default and may be useful in some situations, but not reccomme
 * `NOMADS_MAX_FCST_REWIND` number of forecast runs to go back in time to try and get a full forecast(default: 2).
 * `NOMADS_VSI_BLOCK_SIZE` If NOMADS_USE_VSI_READ is set to ON in cmake, this is the chunk size that is read in each download(default: 512).
 * `NOMADS_HTTP_TIMEOUT` The timeout in seconds for a request (default 20)
+
+## Known Issues
+
+### GFS cloud cover data
+
+The new (2014-01-14) GFS model omits t000 cloud cover data as it is a time-averaged variable.  Since no time has passed, it is NULL.  The work around is to grab the next time step and use it's cloud cover data.
