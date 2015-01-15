@@ -45,11 +45,11 @@ Download the third party library archives listed below to `C:\src\archives`.  Th
 
 ## Build zlib
 
-Make a build directory:
+`cd` to `C:\src\x86\src\zlib-1.2.8` and make a build directory:
 
 `mkdir C:\src\x86\src\zlib-1.2.8\build`
 
-cd to this build directory and run
+`cd` to this build directory and run
 
 `cmake-gui ..\`
 
@@ -68,8 +68,6 @@ From the shell again, run:
 `nmake`
 
 `nmake install`
-
-Now do all of this for x64.
 
 ## Build boost
 
