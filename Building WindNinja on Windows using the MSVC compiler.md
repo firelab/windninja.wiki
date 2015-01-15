@@ -232,7 +232,7 @@ Then run:
 
 `nmake`
 
-The WindNinja binaries (`.exe`, `.dll`, etc.) should have successfully compiled and are located in directories under `C:\src\windninja\windninja\build32\src\gui`.
+The WindNinja binaries (`.exe`, `.dll`, etc.) should have successfully compiled and are located in directories under `C:\src\windninja\build32\src\gui`.
 
 To build the WindNinja installer, run
 
