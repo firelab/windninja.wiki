@@ -97,6 +97,8 @@ For 64-bit, run
  
 `Nmake –f Makefile.vc mode=dll WITH_ZLIB=dll WITH_DEVEL=C:\src\x64 DEBUG=no MACHINE=x64`
 
+The `WITH_DEVEL` flag tells cURL where to find zlib.
+
 Now copy all the development files made (`.lib`, `.dll`, `.h`, etc.) from `curl\buildslibcurl-vc-x64-release-dll-zlib-dll-ipv6-sspi-winssl\bin` and `\include` and `\lib` to the x64 and x86 `\bin` `\include` and `\lib` directories.
 
 ## Build GEOS
