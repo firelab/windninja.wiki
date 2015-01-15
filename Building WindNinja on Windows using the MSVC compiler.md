@@ -162,7 +162,7 @@ Edit the entries:
     CMAKE/CMAKE_INSTALL_PREFIX = C:\src\x86
     Ungrouped Entries/BUILD_TESTSETS = unchecked
 
-Then do configure and generate.  Run
+Then do configure and generate and close the window.  Run
 
 `nmake` or alternatively `C:\bin\jom.exe –j10`
 
