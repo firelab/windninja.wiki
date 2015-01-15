@@ -190,11 +190,7 @@ Run
 
 `nmake –f makefile.vc`
 
-Run
-
 `nmake –f makefile.vc devinstall`
-
-Run
 
 `nmake –f makefile.vc install`
 
