@@ -219,6 +219,7 @@ Set:
     NINJA/NINJA_CLI = checked
     NINJA/NINJA_QTGUI = checked
     WITH/WITH_LCP_CLIENT = checked
+    WITH/WITH_NOMADS_SUPPORT = checked
     Ungrouped Entries/ENABLE_GMTED = checked
     Ungrouped Entries/FIRELAB_PACKAGE = checked
     Ungrouped Entries/STABILITY = checked
