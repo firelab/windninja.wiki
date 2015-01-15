@@ -99,7 +99,7 @@ For 64-bit, run
 
 The `WITH_DEVEL` flag tells cURL where to find zlib.
 
-Now copy all the development files made (`.lib`, `.dll`, `.h`, etc.) from `curl\buildslibcurl-vc-x64-release-dll-zlib-dll-ipv6-sspi-winssl\bin` and `\include` and `\lib` to the x64 and x86 `\bin` `\include` and `\lib` directories.
+Now copy all the development files made (`.lib`, `.dll`, `.h`, etc.) from `curl\buildslibcurl-vc-x86-release-dll-zlib-dll-ipv6-sspi-winssl\bin` and `\include` and `\lib` to the `C:\src\x86\bin` `\include` and `\lib` directories.
 
 ## Build GEOS
 
