@@ -140,7 +140,99 @@ Then `cd` into `C:\src\x86\src\proj-4.8.0` and run:
 
 `nmake -f makefile.vc install-all`
 
+## Build netCDF
 
+Make a `build` directory in `C:\src\x86\src\netcdf-4.3.2` and `cd` to there.  Run
 
+`cmake-gui ../`
 
-    
+Edit the entries:
+
+    BUILD/BUILD_TESTING = unchecked
+    CMAKE/CMAKE_BUILD_TYPE = Release
+    ENABLE/ENABLE_NETCDF4 = unchecked
+    ENABLE/ENABLE_NETCDF_4 = unchecked
+    USE/USE_HDF5 = unchecked
+    USE/USE_NETCDF4 = unchecked
+    Ungrouped Entries/ENABLE_DAP = unchecked
+    CMAKE/CMAKE_INSTALL_PREFIX = C:\src\x86
+    Ungrouped Entries/BUILD_TESTSETS = unchecked
+
+Then do configure and generate.  Run
+
+`nmake` or alternatively `C:\bin\jom.exe –j10`
+
+`nmake install`
+
+## Build GDAL
+
+Open `C:\src\x86\src\gdal-1.11.1\nmake.opt` and uncomment and edit the following lines:
+
+    GDAL_HOME = "C:\src\x86"	
+    NETCDF_PLUGIN = NO
+    NETCDF_SETTING=yes
+    NETCDF_LIB=C:\src\x86\lib\netcdf.lib
+    NETCDF_INC_DIR=C:\src\x86\include
+    CURL_INC = -IC:\src\x86\include
+    CURL_LIB = C:\src\x86\lib\libcurl.lib wsock32.lib wldap32.lib winmm.lib    (note the filename “libcurl.lib”)
+    GEOS_CFLAGS = -IC:\src\x86\include -IC:\src\x86\include\geos -DHAVE_GEOS
+    GEOS_LIB     = C:\src\x86\lib\geos_c.lib    (note the filename “geos_c.lib”)
+
+If this is a 64-bit compile, also uncomment out the line:
+
+    WIN64=YES
+
+Run
+
+`nmake –f makefile.vc`
+
+Run
+
+`nmake –f makefile.vc devinstall`
+
+Run
+
+`nmake –f makefile.vc install`
+
+## Building Qt
+
+From `C:\src\x86\src\qt-everywhere-opensource-src-4.8.5` run:
+
+`configure -prefix C:\src\x86 -opensource`
+
+`nmake`
+
+`nmake install`
+
+## Build WindNinja
+
+`cd` into `C:\src\windninja\build32` or `\build64` and run:
+
+`cmake-gui ../`
+
+Do configure.  Now add a new entry called `BOOST_ROOT=C:/src/x64` and do configure again.  This should set all the other boost paths correctly.
+
+Using this same method of iteratively clicking configure and then editing entries, set the paths to the NETCDF and GDAL entries, note that `NETCDF/NETCDF_LIBRARIES` should just be set to `EMPTY`.
+
+Set:
+
+    NINJA/NINJA_CLI = checked
+    NINJA/NINJA_QTGUI = checked
+    WITH/WITH_LCP_CLIENT = checked
+    Ungrouped Entries/ENABLE_GMTED = checked
+    Ungrouped Entries/FIRELAB_PACKAGE = checked
+    Ungrouped Entries/STABILITY = checked
+    BUILD/BUILD_FETCH_DEM = checked
+    BUILD/BUILD_TESTING = unchecked
+
+_If you are planning to build a tagged release package with a WindNinja version number,  open the file VERSION in the WindNinja source root and edit to the desired version number.  In the WindNinja cmake-gui, set the GENERATE_VERSION_INFO=checked and set the GIT_COMMAND  to the path to your git.exe.  These steps would only typically be done by Missoula Firelab personnel._
+
+Then run:
+
+`nmake`
+
+The WindNinja binaries (`.exe`, `.dll`, etc.) should have successfully compiled and are located in directories under `C:\src\windninja\windninja\build32\src\gui`.
+
+To build the WindNinja installer, run
+
+`nmake package`
