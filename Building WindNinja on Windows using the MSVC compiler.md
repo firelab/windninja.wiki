@@ -1,0 +1,69 @@
+To build WindNinja on Windows, we recommend building all the third party libraries from source (described below) and **not** downloading pre-built binaries.  This will prevent issues related to incompatibilities of various runtime libraries the codes rely on (version differences and debug/release differences).  The instructions below describe how to build a release version for both 32-bit and 64-bit systems.  As such, a specific directory structure is recommended, however, all of this (debug/release, 32/64, and directory structure) could be modified.  Building is done with the shell (command line) version of the Microsoft Visual Studio C/C++ Compiler which can normally be accessed at Start->Microsoft Visual Studio 2010->Visual Studio Tools and choosing the Visual Studio Command Prompt (2010) for 32-bit compiles and Visual Studio x64 Win64 Command Prompt (2010) for 64-bit compiles.  The commands listed in the instructions below should be run from these command prompts.  Be sure to use the correct one (32- or 64-bit) for your desired build (including building the 32-bit builds).  Linking incompatible builds together leads to problems (for example, linking a 64-bit WindNinja build with a 32-bit third party library) and is a very common mistake when building both.
+
+## Build directory structure
+
+First, build a directory structure like this:
+
+    C:\src
+        \archives -- Contains zips, tar.gz, etc. of third party source.
+        \windninja -- Contains windninja source code and binaries.
+            \build32 -- Contains 32-bit windninja build
+            \build64 -- Contains 64-bit windninja build
+        \x64 -- Contains 64-bit third party binaries and source.
+            \bin -- Contains the third party binaries (.exe, .dll).
+            \data -- Contains third party data files (mostly GDAL/PROJ projection info).
+            \html -- Contains some third party info (related to GDAL file formats).
+            \include -- Contains the third party header files.
+            \lib -- Contains the third party static and stub libraries.
+            \share -- Misc. manuals and other files.
+            \src -- Contains the third party extracted source.
+        \x86 -- Contains 32-bit third party binaries and source.
+            \bin -- Contains the third party binaries (.exe, .dll).
+            \data -- Contains third party data files (mostly GDAL/PROJ projection info).
+            \html -- Contains some third party info (related to GDAL file formats).
+            \include -- Contains the third party header files.
+            \lib -- Contains the third party static and stub libraries.
+            \share -- Misc. manuals and other files.
+            \src -- Contains the third party extracted source.
+
+## Get third party library source code
+
+Download the third party library archives listed below to C:\src\archives.  Then unzip/extract them into both C:\src\x86 and C:\src\x64.
+
+* boost 1.46.1        http://sourceforge.net/projects/boost/files/boost/1.46.1/boost_1_46_1.zip/download
+* cURL 7.40.0         http://curl.haxx.se/download/curl-7.40.0.zip
+* GDAL 1.11.1         http://download.osgeo.org/gdal/1.11.1/gdal1111.zip
+* GEOS 3.4.2          http://download.osgeo.org/geos/geos-3.4.2.tar.bz2
+* netCDF 4.3.2        ftp://ftp.unidata.ucar.edu/pub/netcdf/netcdf-4.3.2.zip
+* PROJ 4.8.0          http://download.osgeo.org/proj/proj-4.8.0.tar.gz
+* proj datumgrid data http://download.osgeo.org/proj/proj-datumgrid-1.5.zip
+* Qt 4.8.5            https://download.qt.io/archive/qt/4.8/4.8.5/qt-everywhere-opensource-src-4.8.5.zip
+* zlib 1.2.8          http://zlib.net/zlib-1.2.8.tar.gz
+
+## Build zlib
+
+Make a build directory:
+
+`mkdir C:\src\x86\src\zlib-1.2.8\build`
+
+cd to this build directory and run
+
+`cmake-gui ..\`
+
+Edit these entries:
+
+    CMAKE/CMAKE_BUILD_TYPE  =  Release
+    INSTALL/INSTALL_BIN_DIR  =  C:/src/x86/bin
+    INSTALL/INSTALL_INC_DIR  =  C:/src/x86/include
+    INSTALL/INSTALL_LIB_DIR  =  C:/src/x86/lib
+    INSTALL/INSTALL_MAN_DIR  =  C:/src/x86/share/man
+    INSTALL/INSTALL_PKGCONFIG_DIR  =  C:/src/x86/share
+
+then click configure and generate at the bottom of the window and close the window.
+From the shell again, run:
+
+`nmake`
+`nmake install`
+
+Now do all of this for x64.
+    
