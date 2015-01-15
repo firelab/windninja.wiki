@@ -81,7 +81,7 @@ Then, for 32-bit, run
 
 For 64-bit, run:
 
-`Bjam install --prefix=C:/src/x64 --with-date_time --with-program_options --with-test --type=complete --toolset=msvc-10.0 address-model=64`
+`bjam install --prefix=C:/src/x64 --with-date_time --with-program_options --with-test --type=complete --toolset=msvc-10.0 address-model=64`
 
 ## Build cURL
 
