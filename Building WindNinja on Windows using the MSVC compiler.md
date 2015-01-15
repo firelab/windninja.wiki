@@ -36,7 +36,6 @@ Download the third party library archives listed below to C:\src\archives.  Then
 * GEOS 3.4.2          http://download.osgeo.org/geos/geos-3.4.2.tar.bz2
 * netCDF 4.3.2        ftp://ftp.unidata.ucar.edu/pub/netcdf/netcdf-4.3.2.zip
 * PROJ 4.8.0          http://download.osgeo.org/proj/proj-4.8.0.tar.gz
-* proj datumgrid data http://download.osgeo.org/proj/proj-datumgrid-1.5.zip
 * Qt 4.8.5            https://download.qt.io/archive/qt/4.8/4.8.5/qt-everywhere-opensource-src-4.8.5.zip
 * zlib 1.2.8          http://zlib.net/zlib-1.2.8.tar.gz
 
@@ -63,7 +62,85 @@ then click configure and generate at the bottom of the window and close the wind
 From the shell again, run:
 
 `nmake`
+
 `nmake install`
 
 Now do all of this for x64.
+
+## Build boost
+
+`cd` into `C:\src\x86\src\boost` and run
+
+`bootstrap`
+
+Then, for 32-bit, run
+
+`bjam install --prefix=C:/src/x86 --with-date_time --with-program_options --with-test --type=complete`
+
+For 64-bit, run:
+
+`Bjam install --prefix=C:/src/x64 --with-date_time --with-program_options --with-test --type=complete --toolset=msvc-10.0 address-model=64`
+
+## Build cURL
+
+This requires zlib to already be built.
+
+`cd` into the `winbuild` directory.
+
+For 32-bit, run
+
+`Nmake –f Makefile.vc mode=dll WITH_ZLIB=dll WITH_DEVEL=C:\src\x86 DEBUG=no MACHINE=x86`
+
+For 64-bit, run
+ 
+`Nmake –f Makefile.vc mode=dll WITH_ZLIB=dll WITH_DEVEL=C:\src\x64 DEBUG=no MACHINE=x64`
+
+Now copy all the development files made (`.lib`, `.dll`, `.h`, etc.) from `curl\buildslibcurl-vc-x64-release-dll-zlib-dll-ipv6-sspi-winssl\bin` and `\include` and `\lib` to the x64 and x86 `\bin` `\include` and `\lib` directories.
+
+## Build GEOS
+
+Go in the GEOS source to `include\geos` and change filename `version.h.vc` to `version.h`.  (I might be possible that `bootstrap.bat` would do this?).
+
+Make a build directory in the GEOS root.  Cd there and run:
+
+`cmake-gui ../`
+
+Run configure.  Now edit the following entries:
+
+    Ungrouped Entries/BUILD_TESTING = unchecked
+    CMAKE/CMAKE_BUILD_TYPE = Release
+    CMAKE/CMAKE_INSTALL_PREFIX = C:/src/x86
+    GEOS/GEOS_ENABLE_TESTS = unchecked
+
+Run configure and generate then close the window.
+
+Run
+
+`nmake` or alternatively `C:\bin\jom.exe –j10`
+
+Run
+
+`nmake install`
+
+## Build PROJ
+
+Open the file `C:\src\x86\src\proj-4.8.0\nmake.opt` and edit the `INSTDIR` line to be:
+
+`INSTDIR=C:\src\x86`
+
+Now download the file:
+
+`http://download.osgeo.org/proj/proj-datumgrid-1.5.zip`
+
+and put it in `C:\src\x86\src\proj-4.8.0\nad` and unzip.
+
+Then `cd` into `C:\src\x86\src\proj-4.8.0` and run:
+
+`nmake -f makefile.vc`
+
+`nmake -f makefile.vc install-all`
+
+
+
+
     
