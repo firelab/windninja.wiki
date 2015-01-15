@@ -32,7 +32,7 @@ The top level `\src` directory is in `C:\` here, but could be anywhere you have 
 
 ## Get third party library source code
 
-Download the third party library archives listed below to C:\src\archives.  Then unzip/extract them into both C:\src\x86 and C:\src\x64.
+Download the third party library archives listed below to `C:\src\archives`.  Then unzip/extract them into both `C:\src\x86` and `C:\src\x64`.
 
 * boost 1.46.1        http://sourceforge.net/projects/boost/files/boost/1.46.1/boost_1_46_1.zip/download
 * cURL 7.40.0         http://curl.haxx.se/download/curl-7.40.0.zip
