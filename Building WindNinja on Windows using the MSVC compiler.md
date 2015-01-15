@@ -226,6 +226,8 @@ Set:
     BUILD/BUILD_FETCH_DEM = checked
     BUILD/BUILD_TESTING = unchecked
 
+Append `/DNINJA_ENABLE_CALL_HOME` to the `CMAKE/CMAKE_CXX_FLAGS` entry.
+
 _If you are planning to build a tagged release package with a WindNinja version number,  open the file VERSION in the WindNinja source root and edit to the desired version number.  In the WindNinja cmake-gui, set the GENERATE_VERSION_INFO=checked and set the GIT_COMMAND  to the path to your git.exe.  These steps would only typically be done by Missoula Firelab personnel._
 
 Then run:
