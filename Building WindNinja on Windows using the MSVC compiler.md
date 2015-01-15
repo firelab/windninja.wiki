@@ -28,6 +28,8 @@ First, build a directory structure like this:
             \share -- Misc. manuals and other files.
             \src -- Contains the third party extracted source.
 
+The top level `\src` directory is in `C:\` here, but could be anywhere you have write access.
+
 ## Get third party library source code
 
 Download the third party library archives listed below to C:\src\archives.  Then unzip/extract them into both C:\src\x86 and C:\src\x64.
