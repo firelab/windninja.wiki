@@ -1,10 +1,27 @@
-## Compile-time options
 
-### General NOMADS
+
+## General NOMADS Information
 
 NOMADS is the National Weather Services' data dissemination server/service.  WindNinja can now download weather forecasts using this service, which may prove to be more reliable than past services.
 
-### NOMADS Configuration
+### Available Models:
+
+| Model             | Resolution | Domain        |
+| ----------------- | ---------- | ------------- |
+| GFS               | 0.25 deg   | Global        |
+| HIRES Alaska      | ~5 km      | Alaska        |
+| HIRES ARW         | ~5 km      | CONUS         |
+| HIRES NMM         | ~5 km      | CONUS         |
+| NAM Alaska        | 11.25 km   | Alaska        |
+| NAM CONUS         | 13 km      | CONUS         |
+| NAM North America | 32 km      | North America |
+| HRRR              | 3 km       | CONUS         |
+| RAP CONUS         | 13 km      | CONUS         |
+| RAP North America | 32 km      | North America |
+
+## NOMADS Configuration
+
+### Compile-time options
 
 * `NOMADS_USE_IP` Use the IP address of the NOMADS server instead of the host name.  This was to debug a DNS bug in GDAL, not recommended.
 
