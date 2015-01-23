@@ -2,6 +2,10 @@
 
 ### General NOMADS
 
+NOMADS is the National Weather Services' data dissemination server/service.  WindNinja can now download weather forecasts using this service, which may prove to be more reliable than past services.
+
+### NOMADS Configuration
+
 * `NOMADS_USE_IP` Use the IP address of the NOMADS server instead of the host name.  This was to debug a DNS bug in GDAL, not recommended.
 
 * `NOMADS_USE_VSI_READ` Use the GDAL VSIL API to download files.  This allows for larger files to be downloaded by chunking them into `NOMADS_VSI_BLOCK_SIZE` chunks for download.  Otherwise, the entire file is downloaded at once into memory and then written to disk.  Most files are fine either way.  If very large weather model files are to be used, set this option to `ON`.
