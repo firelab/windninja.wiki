@@ -109,11 +109,11 @@ Additional details can be found in:
 
 Forthofer JM (2007) Modeling wind in complex terrain for use in fire spread prediction (thesis). Colorado State University.
 
-It is available [here](http://www.firemodels.org/downloads/researchprograms/windwizard/forthofer_thesis.pdf).
+It is available [here](http://www.firelab.org/document/forthofer-thesis).
 In the thesis WindNinja is referred to as the "mass-consistent" model.
 
 Another relevant relevant paper is:
 
 Forthofer, J.M. and Butler, B.W., 2007. Differences in Simulated Fire Spread over Askervein Hill using Two Advanced Wind Models and a Traditional Uniform Wind Field. In: B.W. Butler and W. Cook (Editors), The Fire Environment - innovation, management, and policy. U.S. Department of Agriculture, Forest Service, Rocky Mountain Research Station, Fort Collins, CO.
 
-It is available [here](http://www.firemodels.org/downloads/researchprograms/windwizard/Publications/Forthofer_and_Butler_RMRS-P-46_2007.pdf).
+It is available [here](http://www.fs.fed.us/rm/pubs/rmrs_p046/rmrs_p046_123_127.pdf).
