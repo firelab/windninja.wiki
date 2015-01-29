@@ -1,5 +1,18 @@
 WindNinja
 =========
 
+Starting Points
+---------------
 * [[Frequently Asked Questions]]
+
+User Documentation
+------------------
+
+### Weather Models
+
+* [NOMADS Weather Models](https://github.com/firelab/windninja/blob/master/doc/nomads.md)
+
+Developer Documentation
+-----------------------
+
 * [[Building WindNinja on Windows using the MSVC compiler]]
