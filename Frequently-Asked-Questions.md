@@ -20,9 +20,10 @@ What is the difference between WindNinja and WindWizard
 
 There many differences between the 2 models.  One of the major differences is in the physics simulated.  WindWizard accounts for both conservation of mass and conservation of momentum, while WindNinja only includes conservation of mass.  The effect of not including conservation of momentum in the simulation in WindNinja is mainly that accuracy is reduced on the lee sides of hills/mountains.  WindNinja cannot account for eddies downwind of hills/mountains.  Another difference in physics between the 2 models is that WindNinja includes a diurnal flow contribution, but WindWizard doesn't.  The diurnal flow contribution is most important when the ambient wind is slow.  The differences in physics between the two models also lead to other differences, most notably simulation time.  WindNinja runs typically take 10 seconds to run, while WindWizard runs take 1-2 hours.  Another difference is cost.  WindNinja is free, and WindWizard costs $950 since it is sold by a commercial company.
 
-Is WindNinja faster than [WindWizard](http://www.firelab.org/project/windwizard)? How much?
+Is WindNinja faster than WindWizard? How much?
 ----------------------------------------------------------------------------------------------
- 
+[WindWizard](http://www.firelab.org/project/windwizard) is no longer available, the text below remains for historical reference. 
+
 WindNinja is MUCH faster than WindWizard.  A typical WindWizard run might take 1-2 hours, while a typical WindNinja run should be in the 8-45 second range.
 
 How do I view WindNinja outputs?
