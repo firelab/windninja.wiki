@@ -75,7 +75,7 @@ Through experience, we've found that 100 to 300 meter computational (mesh) resol
 Have you compared results with different grid resolutions to know if it markedly changes wind behavior?
 ------------------------------------------------------------------------------------------------------- 
 
-We have.  For an example and discussion, you could look at the images on pages 30-31 of Jason Forthofer's master's thesis available [here](http://www.firemodels.org/downloads/researchprograms/windwizard/forthofer_thesis.pdf).  Note that this terrain is fairly gentle though...  The appropriate grid resolution is dependent on the specific terrain and what winds you want to resolve.
+We have.  For an example and discussion, you could look at the images on pages 30-31 of Jason Forthofer's master's thesis available [here](http://www.firelab.org/document/forthofer-thesis).  Note that this terrain is fairly gentle though...  The appropriate grid resolution is dependent on the specific terrain and what winds you want to resolve.
 Probably one of the best things to do is to experiment with different computational (mesh) resolutions for your terrain to see how much difference there is (sensitivity).
 
 Is WindNinja accurate along the borders of the modeling domain?
