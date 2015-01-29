@@ -13,7 +13,7 @@ Much of the available documentation is included in the WindNinja installation.  
 
 Another place to find WindNinja documentation is on WindNinja's distribution web site:  http://www.firelab.org/windninja
 
-What is the difference between WindNinja and [WindWizard](http://www.firelab.org/project/windwizard)
+What is the difference between WindNinja and WindWizard
 -------------------------------------------------------------------------------------------------------------
 
 [WindWizard](http://www.firelab.org/project/windwizard) is no longer available, the text below remains for historical reference.
