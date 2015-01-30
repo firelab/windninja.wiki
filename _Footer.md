@@ -1,1 +1,0 @@
-![windninja logo](https://github.com/firelab/windninja/raw/master/images/wn-splash.png)
