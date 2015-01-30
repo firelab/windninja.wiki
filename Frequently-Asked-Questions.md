@@ -86,7 +86,7 @@ As with most numerical models of this type, winds along the border of the modeli
 Are there any issues about using the model at fine scales?
 ----------------------------------------------------------
 
-### Say I'd like to use it to model the wind over a lot of about 100 hectares which has a fairly complex topography - is WindNinja ok to use with (say) 10m grid DEMs?
+*Say I'd like to use it to model the wind over a lot of about 100 hectares which has a fairly complex topography - is WindNinja ok to use with (say) 10m grid DEMs?*
  
 There shouldn't be any issues, although WindNinja hasn't been tested much at this scale.
 
