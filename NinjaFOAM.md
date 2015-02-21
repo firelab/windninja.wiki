@@ -1,4 +1,4 @@
-* [[NinjaFOAM Overview]]
+## [[NinjaFOAM Overview]]
 
 ## Meshing
 
