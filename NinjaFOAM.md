@@ -1,3 +1,5 @@
+* [[NinjaFOAM Overview]]
+
 # NinjaFOAM 
 This page documents the individual steps in a NinjaFOAM simulation. These steps are executed in `ninjafoam::simulate_wind()`.
 
