@@ -1,5 +1,7 @@
 # [NinjaFOAM](https://github.com/firelab/windninja/wiki/NinjaFOAM)
 
+[[NinjaFOAM Overview]]
+
 ### Meshing
 
 [moveDynamicMesh](https://github.com/firelab/windninja/wiki/moveDynamicMesh)
