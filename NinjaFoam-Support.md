@@ -1,0 +1,19 @@
+## Platform support
+
+### Ubuntu 12.04.5
+
+2.1.1 :white_circle:
+
+2.2.0 :white_circle:
+
+2.2.1 :white_circle:
+
+2.2.2 :white_circle:
+
+2.2.2 :white_check_mark:
+
+2.3.0 :red_circle:
+
+### Ubuntu 14.04.2
+
+2.3.1 :white_circle:
