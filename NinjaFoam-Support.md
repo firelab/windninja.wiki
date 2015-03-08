@@ -1,6 +1,8 @@
 ## Platform support
 
-### Ubuntu 12.04.5
+### Using OpenCFD debian packages
+
+#### Ubuntu 12.04.5
 
 2.1.1 :white_circle:
 
@@ -14,6 +16,6 @@
 
 2.3.0 :red_circle:
 
-### Ubuntu 14.04.2
+#### Ubuntu 14.04.2
 
 2.3.1 :white_circle:
