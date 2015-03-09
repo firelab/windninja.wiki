@@ -10,8 +10,6 @@
 
 2.2.1 :white_circle:
 
-2.2.2 :white_circle:
-
 2.2.2 :white_check_mark:
 
 2.3.0 :red_circle:
