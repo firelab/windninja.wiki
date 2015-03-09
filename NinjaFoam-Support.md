@@ -16,4 +16,4 @@
 
 #### Ubuntu 14.04.2
 
-2.3.1 :white_circle:
+2.3.1 :red_circle:
