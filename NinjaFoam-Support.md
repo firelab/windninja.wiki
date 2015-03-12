@@ -12,8 +12,10 @@
 
 2.2.2 :white_check_mark:
 
-2.3.0 :red_circle:
+2.3.0 :white_check_mark:
 
 #### Ubuntu 14.04.2
 
 2.3.1 :red_circle:
+
+It is unclear when exactly the foam-apt-fix branch is needed.  I cannot recreate the issue any more.  I will investigate further.
