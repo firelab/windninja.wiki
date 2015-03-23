@@ -8,6 +8,8 @@ Starting Points
 User Documentation
 ------------------
 
+* [Change log](https://github.com/firelab/windninja/blob/master/NEWS.md)
+
 ### Weather Models
 
 * [NOMADS Weather Models](https://github.com/firelab/windninja/blob/master/doc/nomads.md)
