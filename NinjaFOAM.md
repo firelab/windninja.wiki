@@ -4,6 +4,8 @@ NinjaFOAM is a new optional solver in WindNinja that solves the conservation of 
 
 * [[NinjaFOAM Overview]]
 
+* [[Debugging]]
+
 ## Meshing
 
 ## Flow Solution
