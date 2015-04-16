@@ -14,30 +14,26 @@ which generates a list of cells based on the settings in `system/topoSetDict`. T
 
     actions
     (
-       {
-        name    selectedNearGroundCells;
-        type    cellSet;
-        action  new;
-        source  surfaceToCell;  //cells near a surface
-        sourceInfo
-        {
-          SURFACE OUTSIDEPOINTS CUT INSIDE OUTSIDE NEAR CURVATURE;
-        }
-      }
+        // Select based on surface
+        {   
+            name   refineCells;
+            type   cellSet;
+            action new;
+            source surfaceToCell;
+            sourceInfo
+            {   
+                file            "constant/triSurface/askervein.stl";
+                outsidePoints   ((0 0 300));    // definition of outside
+                includeCut      false;              // cells cut by surface
+                includeInside   false;              // cells not on outside of surf
+                includeOutside  false;              // cells on outside of surf
+                nearDistance    50.0;                 // cells with centre near surf
+                                            // (set to -1 if not used)
+                curvature       -100;                // cells within nearDistance
+                                            // and near surf curvature
+                                            // (set to -100 if not used)
+            }   
+        }   
     );
 
-`SURFACE` = name of the triSurface (the STL name)
-
-`OUTSIDEPOINTS` = list of points that define the outside
-
-`CUT` = whether to include cells cut by surface
-
-`INSIDE` = whether to include cells inside surface
-
-`OUTSIDE` = whether to include cells outside surface
-
-`NEAR` = include cells with centers <= to this distance to surface
-
-`CURVATURE` = scalar; include cells close to strong curvature on surface
-
-See here for other methods:https://openfoamwiki.net/index.php/TopoSet
+See `system/topoSetDict` and here for other methods:https://openfoamwiki.net/index.php/TopoSet
