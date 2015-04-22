@@ -29,7 +29,7 @@ Set the environment variable `WRITE_FOAM_FILES` to end the run at various locati
 
 To convert OpenFOAM output to WindNinja output formats (.kmz and .asc):
 
-    ../../convert_output postProcessing/surfaces/951/U_triSurfaceSampling.raw ninja_output ../butte.tif
+    ../../output_converter/convert_output postProcessing/surfaces/951/U_triSurfaceSampling.raw ninja_output ../butte.tif
 
 Set `BUILD_CONVERT_OUTPUT = ON` in CMake to build the output converter.
 
