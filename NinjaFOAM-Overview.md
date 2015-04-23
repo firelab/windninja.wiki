@@ -8,7 +8,7 @@ This page documents the individual steps in a NinjaFOAM simulation. These steps 
 
 4. Call `surfaceCheck`. This performs a check on the generated STL and writes a file called `log.json` which is later used in the `blockMeshDict` file writing if a DEM is not available (e.g., runs initiated with an STL).
 
-5. Write `blockMeshDict`. During this step, `xmin`, `xmax`, `ymin`, `ymax`, `zmin`, `zmax` are read/calculated from the DEM unless the run was initiated with an STL file, in which case the necessary terrain information is read from `log.json`. This is the bounding box for `blockMesh`.
+5. Write [`blockMeshDict`](https://github.com/firelab/windninja/wiki/blockMeshDict). During this step, `xmin`, `xmax`, `ymin`, `ymax`, `zmin`, `zmax` are read/calculated from the DEM unless the run was initiated with an STL file, in which case the necessary terrain information is read from `log.json`. This is the bounding box for `blockMesh`.
 
 6. Run `blockMesh`.
 
