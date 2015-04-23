@@ -1,3 +1,8 @@
+### Example `blockMeshDict`
+
+***
+
+
     /*---------------------------------------------------------------------------*\
     | =========                 |                                                 |
     | \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
