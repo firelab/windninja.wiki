@@ -9,7 +9,7 @@ Set the environment variable `WRITE_FOAM_FILES` to end the run at various locati
 `WRITE_FOAM_FILES = 2` generates the mesh
 
 ## OpenFOAM work flow
-    surfaceTransformPoints -translate (0 0 10) constant/triSurface/butte.stl constant/triSurface/butte_out.stl
+    surfaceTransformPoints -translate "(0 0 10)" constant/triSurface/butte.stl constant/triSurface/butte_out.stl
     surfaceCheck constant/triSurface/butte.stl
     blockMesh
     decomposePar -force
