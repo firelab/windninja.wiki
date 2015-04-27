@@ -38,7 +38,7 @@ Download the third party library archives listed below to `C:\src\archives`.  Th
 * cURL 7.40.0         http://curl.haxx.se/download/curl-7.40.0.zip
 * GDAL 1.11.1         http://download.osgeo.org/gdal/1.11.1/gdal1111.zip
 * GEOS 3.4.2          http://download.osgeo.org/geos/geos-3.4.2.tar.bz2
-* netCDF 4.3.2        ftp://ftp.unidata.ucar.edu/pub/netcdf/netcdf-4.3.2.zip
+* netCDF 4.3.2        ftp://ftp.unidata.ucar.edu/pub/netcdf/old/netcdf-4.3.2.zip
 * PROJ 4.8.0          http://download.osgeo.org/proj/proj-4.8.0.tar.gz
 * Qt 4.8.5            https://download.qt.io/archive/qt/4.8/4.8.5/qt-everywhere-opensource-src-4.8.5.zip
 * zlib 1.2.8          http://zlib.net/zlib-1.2.8.tar.gz
