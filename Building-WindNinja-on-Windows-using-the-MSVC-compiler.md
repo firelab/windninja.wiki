@@ -116,7 +116,11 @@ Run configure.  Now edit the following entries:
     CMAKE/CMAKE_INSTALL_PREFIX = C:/src/x86
     GEOS/GEOS_ENABLE_TESTS = unchecked
 
-Run configure and generate then close the window.
+Run configure and generate then close the window. Ignore the following warnings:
+
+    message("*** sh-compatible command not found, cannot create geos_svn_revision.h")
+    message("*** Check SVN revision and create revision header manually:")
+    message("*** echo '#define GEOS_SVN_REVISION XYZ' > ${CMAKE_SOURCE_DIR}/geos_svn_revision.h")
 
 Run
 
