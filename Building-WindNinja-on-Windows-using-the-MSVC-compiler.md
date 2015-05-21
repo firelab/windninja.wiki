@@ -103,7 +103,7 @@ Now copy all the development files made (`.lib`, `.dll`, `.h`, etc.) from `curl\
 
 ## Build GEOS
 
-Go to `C:\src\x86\src\geos-3.4.2\include\geos` and change filename `version.h.vc` to `version.h`.  (I might be possible that `bootstrap.bat` would do this?).
+Go to `C:\src\x86\src\geos-3.4.2\include\geos` and change filename `version.h.vc` to `version.h`.  (It might be possible that `bootstrap.bat` would do this?).
 
 Make a build directory in `C:\src\x86\src\geos-3.4.2`.  `cd` there and run:
 
