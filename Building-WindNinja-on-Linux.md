@@ -1,5 +1,7 @@
 ## Install third party libraries
 
+See `scripts/build_deps.sh` for a script to automate fetching/building/installing third party libraries.
+
 **Install cURL, NetCDF, Qt, Boost, and GEOS:**
 
     sudo apt-get install libcurl4-gnutls-dev libnetcdf-dev qt4-dev-tools libboost-program-options-dev libboost-date-time-dev libgeos-dev libboost-test-dev
