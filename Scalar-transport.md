@@ -5,10 +5,10 @@ Transport of a passive scalar `T` is done with `scalarTransportFoam`. This solve
     -- + Div(UT) - Laplacian(RT) = 0
     dt           
 
-The diffusion coefficient `R` is assumed to be a constant scalar. 
+The diffusion coefficient `R` is assumed to be a constant scalar.
 
 ## Steps
-The following steps assume the velocity field `U` is already defined on a mesh. A custom utility called `myScalarTransportFoam` is compiled in `$FOAM_USER_APPBIN` (or `$FOAM_APPBIN`) based on `$FOAM_SOLVERS/basic/scalarTransportFoam`. The source code is in `windninja/src/ninjafoam/utility/myScalarTransportFoam` and includes `createFields.H` and `myScalarTransportFoam.C`.
+See [here](http://web.student.chalmers.se/groups/ofw5/Advanced_Training/SwirlTestWithGit.pdf) for an example. The following steps assume the velocity field `U` is already defined on a mesh. A custom utility called `myScalarTransportFoam` is compiled in `$FOAM_USER_APPBIN` (or `$FOAM_APPBIN`) based on `$FOAM_SOLVERS/basic/scalarTransportFoam`. The source code is in `windninja/src/ninjafoam/utility/myScalarTransportFoam` and includes `createFields.H` and `myScalarTransportFoam.C`.
 
 * The scalar field `T` and the vector field `U` are read in and the diffusion coefficient is defined in `createFields.H`.
 * The diffusion coefficient can be read from `constant/transportProperties` or can be defined in `myScalarTransportFoam` (the current setup).
