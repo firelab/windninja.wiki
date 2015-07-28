@@ -12,13 +12,27 @@ See [here](http://web.student.chalmers.se/groups/ofw5/Advanced_Training/SwirlTes
 
 * The scalar field `T` and the vector field `U` are read in and the diffusion coefficient is defined in `createFields.H`.
 * The diffusion coefficient is read from `constant/transportProperties`.
-* The source term can be defined in `0/source` or in `myScalarTransportFoam` (the current setup).
+* The source term is defined in `0/source`. A non-uniform source can be set by the `setFields` utility. The cells to set are specified in `system/setFieldsDict`. For example:
+
 ```
-dimensionedScalar source
-(  
-    "source", dimensionSet(0, 0, -1, 1, 0), 1.0  
+defaultFieldValues
+(
+    volScalarFieldValue source 0
+);
+
+regions
+(
+    boxToCell
+    {
+        box (-1 -1 -1) (1E10 1E10 1600);        
+        fieldValues
+        (
+            volScalarFieldValue source 333.0
+        );
+    }
 );
 ```
+
 * The boundary conditions are specified in `0/T`.
 * A template `controlDict` for `scalarTransportFoam` is included in `windninja/data/ninjafoam.zip`. 
 
