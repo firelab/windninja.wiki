@@ -10,8 +10,8 @@ The diffusion coefficient `R` is assumed to be a constant scalar.
 ## Steps
 See [here](http://web.student.chalmers.se/groups/ofw5/Advanced_Training/SwirlTestWithGit.pdf) for an example. The following steps assume the velocity field `U` is already defined on a mesh. A custom utility called `myScalarTransportFoam` is compiled in `$FOAM_USER_APPBIN` based on `$FOAM_SOLVERS/basic/scalarTransportFoam`. This utility includes the addition of a source term. The code is in `windninja/src/ninjafoam/utility/myScalarTransportFoam` and includes `createFields.H` and `myScalarTransportFoam.C`.
 
-* The scalar field `T` and the vector field `U` are read in from `xx/T` and `xx/U`, where `xx` is the current time step. Boundary conditions are also specified here. The diffusion coefficient is defined in `createFields.H`. 
-* The diffusion coefficient and fluid density is read from `constant/transportProperties`.
+* The scalar field `T` and the vector field `U` are read in from `xx/T` and `xx/U`, where `xx` is the current time step. Boundary conditions are also specified here. 
+* The diffusion coefficient `DT` and fluid density `rho` are defined in `constant/transportProperties`. `DT` is read in with `createFields.H`.
 * The source term is defined in `0/source`. A non-uniform source can be set by the `setFields` utility. The cells to set are specified in `system/setFieldsDict`. For example:
 
 ```
