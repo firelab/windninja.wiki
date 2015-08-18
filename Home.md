@@ -13,6 +13,7 @@ User Documentation
 ### Weather Models
 
 * [NOMADS Weather Models](https://github.com/firelab/windninja/blob/master/doc/nomads.md)
+* [[NetCDF Client]] - replacement of the WindNinja 2.x UCAR client with a general netcdf weather model.
 
 Developer Documentation
 -----------------------
