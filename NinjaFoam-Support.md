@@ -15,14 +15,21 @@
 
 There is some issue with `simpleFoam` when `refineWallLayer` is used. The solver starts normally, but then diverges for some unapparent reason. Simulations run normally if `refineWallLayer` is not used.
 
-2.4.0 :warning: 
+2.4.0 :red_circle: 
 
 Edit `~/OpenFOAM-2.4.0/etc/bashrc` to use the packaged MPI (not the system one):
 
     #export WM_MPLIB=SYSTEMMPI
     export WM_MPLIB=OPENMPI
 
-There was a change in `refineWallLayer.C`. See [here](http://fossies.org/diffs/OpenFOAM/2.3.1_vs_2.4.0/applications/utilities/mesh/advanced/refineWallLayer/refineWallLayer.C-diff.html).
+There was a change in `refineWallLayer.C`. See [here](http://fossies.org/diffs/OpenFOAM/2.3.1_vs_2.4.0/applications/utilities/mesh/advanced/refineWallLayer/refineWallLayer.C-diff.html) for changes and new usage.
+
+If building Paraview, you might need to first turn off CUDA support:
+
+    cd $WM_THIRD_PARTY_DIR
+    sed -i -e 's=CUDA_FOUND=OFF=g' ParaView-4.1.0/Plugins/SciberQuestToolKit/SciberQuest/CMakeLists.txt
+
+***
 
 ### Using OpenCFD debian packages
 
