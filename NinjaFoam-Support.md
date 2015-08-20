@@ -1,5 +1,27 @@
 ## Platform support
 
+### Using OpenFOAM built from source
+
+#### Ubuntu 12.04
+
+2.2.0 :white_check_mark:
+
+2.3.0 :white_check_mark:
+
+
+#### Ubuntu 14.04
+
+2.2.0 :warning:
+
+There is some issue with `simpleFoam` when `refineWallLayer` is used. The solver starts normally, but then diverges for some unapparent reason. Simulations run normally if `refineWallLayer` is not used.
+
+2.4.0 :warning: 
+
+Edit `~/OpenFOAM-2.4.0/etc/bashrc` to use the packaged MPI (not the system one):
+
+    #export WM_MPLIB=SYSTEMMPI
+    export WM_MPLIB=OPENMPI
+
 ### Using OpenCFD debian packages
 
 #### Ubuntu 12.04.5
