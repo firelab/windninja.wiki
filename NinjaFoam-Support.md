@@ -22,6 +22,8 @@ Edit `~/OpenFOAM-2.4.0/etc/bashrc` to use the packaged MPI (not the system one):
     #export WM_MPLIB=SYSTEMMPI
     export WM_MPLIB=OPENMPI
 
+There was a change in `refineWallLayer.C`. See [here](http://fossies.org/diffs/OpenFOAM/2.3.1_vs_2.4.0/applications/utilities/mesh/advanced/refineWallLayer/refineWallLayer.C-diff.html).
+
 ### Using OpenCFD debian packages
 
 #### Ubuntu 12.04.5
