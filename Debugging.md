@@ -18,7 +18,7 @@ Set the environment variable `WRITE_FOAM_FILES` to end the run at various locati
     topoSet -dict system/topoSetDict
     refineMesh -dict system/refineMeshDict
     refineWalllayer -minZ 0.25
-    renumberMesh
+    renumberMesh -latestTime -overwrite
     checkMesh
     applyInit
     decomposePar -force
