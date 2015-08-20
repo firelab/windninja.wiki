@@ -15,6 +15,8 @@
 
 There is some issue with `simpleFoam` when `refineWallLayer` is used. The solver starts normally, but then diverges for some unapparent reason. Simulations run normally if `refineWallLayer` is not used.
 
+2.3.1 :white_circle:
+
 2.4.0 :red_circle: 
 
 Edit `~/OpenFOAM-2.4.0/etc/bashrc` to use the packaged MPI (not the system one):
