@@ -15,14 +15,30 @@
 
 There is some issue with `simpleFoam` when `refineWallLayer` is used. The solver starts normally, but then diverges for some unapparent reason. Simulations run normally if `refineWallLayer` is not used.
 
-2.3.1 :white_circle:
+2.3.1 :red_circle:
+
+Several iterations into the `simpleFoam` solver the following error occurs:
+
+    #0  Foam::error::printStack(Foam::Ostream&) at ??:?
+    #1  Foam::sigFpe::sigHandler(int) at ??:?
+    #2   in "/lib/x86_64-linux-gnu/libc.so.6"
+    #3  double Foam::sumProd<double>(Foam::UList<double> const&, Foam::UList<double> const&) at ??:?
+    #4  Foam::PCG::solve(Foam::Field<double>&, Foam::Field<double> const&, unsigned char) const at ??:?
+    #5  Foam::GAMGSolver::solveCoarsestLevel(Foam::Field<double>&, Foam::Field<double> const&) const at ??:?
+    #6  Foam::GAMGSolver::Vcycle(Foam::PtrList<Foam::lduMatrix::smoother> const&, Foam::Field<double>&, Foam::Field<double> const&, Foam::Field<double>&, Foam::Field<double>&, Foam::Field<double>&, Foam::Field<double>&, Foam::Field<double>&, Foam::PtrList<Foam::Field<double> >&, Foam::PtrList<Foam::Field<double> >&, unsigned char) const at ??:?
+    #7  Foam::GAMGSolver::solve(Foam::Field<double>&, Foam::Field<double> const&, unsigned char) const at ??:?
+    #8  Foam::fvMatrix<double>::solveSegregated(Foam::dictionary const&) at ??:?
+    #9  Foam::fvMatrix<double>::solve(Foam::dictionary const&) at ??:?
+    #10  
+     at ??:?
+    #11  
+     at ??:?
+    #12  __libc_start_main in "/lib/x86_64-linux-gnu/libc.so.6"
+    #13  
+     at ??:?
+    Floating point exception (core dumped)
 
 2.4.0 :red_circle: 
-
-Edit `~/OpenFOAM-2.4.0/etc/bashrc` to use the packaged MPI (not the system one):
-
-    #export WM_MPLIB=SYSTEMMPI
-    export WM_MPLIB=OPENMPI
 
 There was a change in `refineWallLayer.C`. See [here](http://fossies.org/diffs/OpenFOAM/2.3.1_vs_2.4.0/applications/utilities/mesh/advanced/refineWallLayer/refineWallLayer.C-diff.html) for changes and new usage.
 
