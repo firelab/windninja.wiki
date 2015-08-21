@@ -15,9 +15,9 @@
 
 There is some issue with `simpleFoam` when `refineWallLayer` is used. The solver starts normally, but then diverges for some unapparent reason. Simulations run normally if `refineWallLayer` is not used.
 
-2.3.1 :red_circle:
+2.3.1 :warning:
 
-Several iterations into the `simpleFoam` solver the following error occurs:
+Several iterations into the `simpleFoam` solver the following error occurs (sometimes):
 
     #0  Foam::error::printStack(Foam::Ostream&) at ??:?
     #1  Foam::sigFpe::sigHandler(int) at ??:?
@@ -37,6 +37,8 @@ Several iterations into the `simpleFoam` solver the following error occurs:
     #13  
      at ??:?
     Floating point exception (core dumped)
+
+This behavior appears to happen in the same instances as when 2.2.0 diverges.
 
 2.4.0 :red_circle: 
 
