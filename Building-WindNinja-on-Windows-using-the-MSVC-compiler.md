@@ -105,6 +105,12 @@ Now copy all the development files made (`.lib`, `.dll`, `.h`, etc.) from `curl\
 
 Go to `C:\src\x86\src\geos-3.4.2\include\geos` and change filename `version.h.vc` to `version.h`.  (It might be possible that `bootstrap.bat` would do this?).
 
+**NOTE**: Building geos-3.4.2 with VS2013 requires the following changes:
+
+https://trac.osgeo.org/geos/changeset/3981
+
+https://trac.osgeo.org/geos/ticket/616
+
 Make a build directory in `C:\src\x86\src\geos-3.4.2`.  `cd` there and run:
 
 `cmake-gui ../`
