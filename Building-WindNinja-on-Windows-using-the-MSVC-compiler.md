@@ -206,6 +206,10 @@ Run
 
 ## Building Qt
 
+**NOTE**: Building qt-4.8.5 with VS2013 requires the following changes:
+
+http://stackoverflow.com/questions/18080625/qt-4-8-visual-studio-2013-compiling-error
+
 From `C:\src\x86\src\qt-everywhere-opensource-src-4.8.5` run:
 
 `configure -prefix C:\src\x86 -opensource`
