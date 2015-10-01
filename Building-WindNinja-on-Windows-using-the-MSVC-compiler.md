@@ -226,7 +226,7 @@ From `C:\src\x86\src\qt-everywhere-opensource-src-4.8.5` run:
 
 Do configure.  Now add a new entry called `BOOST_ROOT=C:/src/x64` and do configure again.  This should set all the other boost paths correctly.
 
-Using this same method of iteratively clicking configure and then editing entries, set the paths to the NETCDF and GDAL entries, note that `NETCDF/NETCDF_LIBRARIES` should just be set to `EMPTY`.
+Using this same method of iteratively clicking configure and then editing entries, set the paths to the NETCDF and GDAL entries, note that `NETCDF/NETCDF_LIBRARIES` should just be set to `EMPTY`. Set `QT_QMAKE_EXECUTABLE` to `C:/src/x64/bin/qmake.exe`
 
 Set:
 
