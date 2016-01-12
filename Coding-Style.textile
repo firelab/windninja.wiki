@@ -1,0 +1,216 @@
+h1. C/C++ code style
+
+h2. C++ usage
+
+Currently we use a limited set of C++ features:
+
+* Classes
+* Templating
+* Polymorphism
+* Inheritance
+* Standard Containers
+
+Templating shouldn't be added (we don't need it anywhere).  We currently use templating for our low-level georeferenced AsciiGrid class and it's data member for different types.  I can't imagine we'll need more.
+
+Polymorphism should only be used where it counts, mainly to abstract different input types (see Initialize).  Virtual interfaces should be created (don't forget the virtual destructor).
+
+Inheritance should be used judiciously, preferably no multiple inheritance, see polymorphism.
+
+Standard containers.  Standard containers (std::string, std::vector, etc.) are convenient.  It would be a good idea to add a very simple class for our needs.
+
+Exceptions.  We use exceptions.  If you catch an exception, and cannot be absolutely sure that things can be fixed, you must rethrow.  Hopefully it gets to a place we can regroup, and try again.  This is how the GUI works, it is able to recover and start again.
+
+h2. Whitespace
+
+* No tabs
+* indent = 4 spaces
+
+h2. Line Endings
+
+* Use unix style line endings only (\n), not windows (\r\n) or mac (whatever they use)
+* Set your editor to _not_ clip whitespace, this causes a change on that line and diff'ing becomes difficult.
+
+h2. Filenames
+
+* All lower case(from now on)
+@mynewheader.h@
+or
+@my_newheader.h@
+are both fine.
+
+h2. Preprocessor definitions
+
+* Left margin aligned
+* If you are creating (#define) make sure it is a good name
+* If the ifdef code is more than one line, comment the related directives (#else, #endif, etc.).
+
+<pre><code class="CPP">
+#define NINJA_ENABLE_SOME_FEATURE
+
+#ifdef NINJA_ENABLE_SOME_FEATURE
+    UseSomeFeature();
+    UseAnotherFeature();
+#else /* NINJA_ENABLE_SOME_FEATURE */
+    UseNotAsCoolFeature();
+#endif /* NINJA_ENABLE_SOME_FEATURE */
+</code></pre>
+
+h2. Variables
+
+* Use camel notation, first letter lower case.
+<pre><code class="CPP">
+int myInteger;
+double myFloatTimesTwo;
+</code></pre>
+* Some gdal related functions use hungarian notation prefixes, this is not necessary:
+<pre><code class="CPP">
+double adfGeoTransform[6];
+int nBand;
+double *padfData;
+</code></pre>
+
+Counters/index variables can be standard values:
+<pre><code class="CPP">
+int i, j, k, counter;
+</code></pre>
+
+h2. Classes
+
+* Use camel notation, first letter upper case:
+<pre><code class="CPP">
+class MyClassThatDoesEverything
+{
+public:
+    int i;
+private:
+    int j;
+};
+</code></pre>
+
+h2. Functions
+
+* Use camel notation, first letter upper case (if possible).
+* Spacing in argument lists is your preference, ie:
+<pre><code class="CPP">
+int MyFunction( int a, int b );
+</code></pre>
+or
+<pre><code class="CPP">
+int MyFunction(int a, int b);
+</code></pre>
+are both fine.  Try to stay with whatever the established method is in any given file.
+
+h2. Operators
+
+* For clarity, place spaces on either side of operators:
+<pre><code class="CPP">
+float f = 10.0 * x;
+</code></pre>
+This is not necessary for unary operators:
+<pre><code class="CPP">
+int i;
+int j;
+int *k;
+j = i++;
+k = &j;
+*k++;
+</code></pre>
+
+h2. Control Statements
+
+* All control statements should have braces, no exceptions.  This avoids a stupid bug issue like this:
+Current code:
+<pre><code class="CPP">
+float i = x * 2;
+if( i < 25 )
+    i * 1.5
+</code></pre>
+And someone has to add some functionality, there is a chance they will add code w/o adding braces:
+<pre><code class="CPP">
+float i = x * 2;
+if( i < 25 )
+    i * 1.5
+    i + 0.003
+</code></pre>
+instead of the proper way:
+<pre><code class="CPP">
+float i = x * 2;
+if( i < 25 )
+{
+    i * 1.5
+    i + 0.003
+}
+</code></pre>
+
+It is just safer to always add braces when the statement is added.
+
+h2. Namespaces
+
+* Use namespaces explicitly, or rename them.
+* If we do define a WindNinja namespace, that should be the only one.  I do not like nested namespaces.
+* Don't use @using@ without explicitly renaming
+* Don't use @using namespace std;@, it defeats the purpose of namespaces, and causes unforeseen namespace clashes.
+* You can explicitly import object/functions though, ie @using namespace std::cout, std::cin@, etc.
+
+h2. Examples:
+
+<pre><code class="CPP">
+
+#ifndef MY_GOOD_CODE_GUARD_H_
+#define MY_GOOD_CODE_GUARD_H_
+
+#include "some_file.h"
+
+namespace my_space = MyReallyLongSuperCoolNamespace::WithAnother::Stupid::ToLong::Namespace;
+using namespace std::cout;
+
+/** 
+ * @brief Explicitly defined brief description
+ *
+ * Other info
+ */
+
+class MyClass : public SomeOther
+    : public AnotherClass
+{
+public:
+    int myInt;
+    char *myString;
+
+private:
+    void MyFunc(int one, int secondInt);
+};
+
+for(int i = 0; i < someInt; i++)
+{
+    if(i == 10)
+    {
+        i = i * 10;
+    }
+}
+
+/**
+ * \brief Calculate the area of a rectangle(brief description.
+ *
+ * Calulate the area of a rectangle using the length of
+ * two of the rectangle's sides.  A more detailed 
+ * description can go here.  This can span many lines and 
+ * may contain any type of information.
+ *
+ * @note a little note about something
+ * @warning a warning about the fx
+ *
+ * @param a length of one side of the rectangle
+ * @param b length of the other side of the rectangle
+ * @return area of the rectangle
+ */
+double area( double a, double b )
+{
+    return a * b;
+}
+
+#endif /* MY_GOOD_CODE_GUARD_H_ */
+
+</pre>
+
+* See attachment for more doxygen information
