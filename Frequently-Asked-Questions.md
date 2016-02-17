@@ -109,6 +109,8 @@ Wagenbrenner, N.S., Forthofer, J.M., Lamb, B.K., Shannon, K.S., Butler, B.W., 20
 
 Forthofer, J.M., Butler, B.W., McHugh, C.W., Finney, M.A., Bradshaw, L.S., Stratton, R.D., Shannon, K.S., Wagenbrenner, N.S., 2014. [A comparison on three approaches for simulating fine-scale surface winds in support of wildland fire management. Part II. An exploratory study of the effect of simulated winds on fire growth simulations] (https://www.researchgate.net/profile/Natalie_Wagenbrenner/publication/264824467_A_comparison_of_three_approaches_for_simulating_fine-scale_surface_winds_in_support_of_wildland_fire_management._Part_II._An_exploratory_study_of_the_effect_of_simulated_winds_on_fire_growth_simulations/links/53f249070cf2bc0c40e74781.pdf). Int. J. Wildland Fire. 23:982-994.
 
+Forthofer, J.M., Shannon, K.S., Butler, B.W., 2009. [Simulating diurnally driven slope flow winds with WindNinja](https://ams.confex.com/ams/8Fire/techprogram/paper_156275.htm). In: Eighth Symposium on Fire and Forest Meteorology, 13-15 October, Kalispell, MT, 166275.
+
 Forthofer, J.M. and Butler, B.W., 2007. [Differences in Simulated Fire Spread over Askervein Hill using Two Advanced Wind Models and a Traditional Uniform Wind Field] (http://www.fs.fed.us/rm/pubs/rmrs_p046/rmrs_p046_123_127.pdf). In: B.W. Butler and W. Cook (Editors), The Fire Environment - innovation, management, and policy. U.S. Department of Agriculture, Forest Service, Rocky Mountain Research Station, Fort Collins, CO.
 
 Forthofer, J.M., 2007. [Modeling wind in complex terrain for use in fire spread prediction] (http://www.firelab.org/document/forthofer-thesis) (thesis). Colorado State University. _Note: In the thesis WindNinja is referred to as the "mass-consistent" model._
