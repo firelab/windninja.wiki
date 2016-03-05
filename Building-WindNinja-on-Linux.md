@@ -70,7 +70,7 @@ make install should install all of the necessary WindNinja binaries and other fi
 
 ##Set environment variables
 
-As of WindNinja 2.2.0, the environment variable WINDNINJA_DATA must be set. This points to datasets that windninja needs to run certain functions. If the program is built and installed, it is likely windninja can find the path, but if the build isn't 'installed' (i.e., with make install) such as when building and debugging, the environment variable need to be set:
+As of WindNinja 2.2.0, the environment variable WINDNINJA_DATA must be set. This points to datasets that WindNinja needs to run certain functions. If the program is installed (i.e., with make install), it is likely that WindNinja will find the path. Otherwise, the environment variable will need to be set:
 
     export WINDNINJA_DATA=~/src/wind/windninja/data
 
