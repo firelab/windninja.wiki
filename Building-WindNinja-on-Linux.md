@@ -23,7 +23,7 @@ It should have found your system installed NetCDF, GEOS, and cURL. This is indic
 
     make && sudo make install
 
-## Get WindNinja source
+## Get WindNinja Source
 
     git clone https://github.com/firelab/windninja.git 
 
@@ -68,7 +68,7 @@ make should compile and link WindNinja to all of its dependency libraries. The W
 
 make install should install all of the necessary WindNinja binaries and other files in the location specified earlier in the cmake CMAKE_INSTALL_PREFIX option.
 
-##Set environment variables
+##Set Environment Variables
 
 As of WindNinja 2.2.0, the environment variable WINDNINJA_DATA must be set. This points to datasets that WindNinja needs to run certain functions. If the program is installed (i.e., with make install), it is likely that WindNinja will find the path. Otherwise, the environment variable will need to be set:
 
