@@ -13,7 +13,7 @@ See `scripts/build_deps.sh` for a script to automate fetching/building/installin
     cd proj-4.8.0 && ./configure
     make && sudo make install
 
-**Build gdal (>= 1.9.2) with NetCDF support:**
+**Build GDAL (>= 1.9.2) with NetCDF support:**
 
     wget http://download.osgeo.org/gdal/gdal-1.9.2.tar.gz
     tar xvfz gdal-1.9.2.tar.gz
@@ -39,7 +39,7 @@ Select configure to start the process of setting options and identifying locatio
 
 The general procedure to be used in the cmake gui is to edit the "Value" fields in the Name/Value pair list appropriately, then click the configure button. This procedure must be typically done in an iterative fashion (multiple times) as one edit may add additional requirements. Read below for the possible Options available.
 
-**CMake Options:**
+**CMake options:**
 
 The CMake build has several general options:
 
@@ -50,7 +50,7 @@ The CMake build has several general options:
 * SUPPRESS_WARNINGS flag suppresses common, known warnings that are not thought to affect the build
 * VERBOSE_WARNINGS flag sets warnings to all, and supercedes SUPRESS_WARNINGS. You may also want to enable CMAKE_VERBOSE_MAKEFILE in the advanced options.
 
-**Third party libs:**
+**Third-party libraries:**
 
 CMake will attempt to find all of the third party libraries needed for WindNinja. All are required with the exception of Qt, if the gui is not being built. CMake has default methods for handling libraries. It will usually ask for a path to a lib, a path to an include directory, and possibly a path to a binary that can specify some configuration values for the install. Since all of the libraries are required, the CMake configuration fails when one is not found. This means you must find the paths for each lib in order, as CMake fails each time you click "Configure" on the next unfound lib. After everything is found and set, click "Generate". 
 
