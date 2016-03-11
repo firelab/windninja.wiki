@@ -41,14 +41,19 @@ The general procedure to be used in the cmake gui is to edit the "Value" fields 
 
 **CMake options:**
 
-The CMake build has several general options:
+Turn on one or both of the following options:
 
-* CMAKE_BUILD_TYPE option can be set to debug or release
-* CMAKE_INSTALL_PREFIX defines the install path
-* NINJA_QTGUI flag builds the Qt interface if set. On windows, another option is available to enable the console (ENABLE_CONSOLE) which can help with debugging.
-* OPENMP_SUPPORT flag enables OpenMP support, if available. OpenMP is the shared memory parallel processing method optionally used in WindNinja.
-* SUPPRESS_WARNINGS flag suppresses common, known warnings that are not thought to affect the build
-* VERBOSE_WARNINGS flag sets warnings to all, and supercedes SUPRESS_WARNINGS. You may also want to enable CMAKE_VERBOSE_MAKEFILE in the advanced options.
+* NINJA_QTGUI -- builds the WindNinja GUI
+* NINJA_CLI -- builds the WindNinja CLI
+
+The CMake build has several other general options which can be set:
+
+* CMAKE_BUILD_TYPE -- can be set to debug or release
+* CMAKE_INSTALL_PREFIX -- defines the install path
+* ENABLE_CONSOLE -- enables the GUI console on Windows, which can help with debugging
+* OPENMP_SUPPORT -- enables OpenMP support
+* SUPPRESS_WARNINGS -- suppresses common, known warnings that are not thought to affect the build
+* VERBOSE_WARNINGS -- sets warnings to all, and supercedes SUPRESS_WARNINGS (you may also want to enable CMAKE_VERBOSE_MAKEFILE in the advanced options)
 
 **Third-party libraries:**
 
