@@ -13,9 +13,9 @@ See `scripts/build_deps.sh` for a script to automate fetching/building/installin
     cd proj-4.8.0 && ./configure
     make && sudo make install
 
-**Build GDAL (>= 1.9.2) with NetCDF support:**
+**Build GDAL (>= 1.10.1) with NetCDF support:**
 
-    wget http://download.osgeo.org/gdal/gdal-1.9.2.tar.gz
+    wget http://download.osgeo.org/gdal/1.10.1/gdal-1.10.1.tar.gz
     tar xvfz gdal-1.9.2.tar.gz
     cd gdal-1.9.2 && ./configure
 
