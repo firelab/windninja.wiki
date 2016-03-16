@@ -19,5 +19,6 @@ Developer Documentation
 
 * [[Building WindNinja on Linux]]
 * [[Building WindNinja on Windows using the MSVC compiler]]
+* [[Building WindNinja on Windows using the MSVC compiler and gisinternals.com dependencies]]
 * [[Scalar transport]]
 * [[OpenFOAM for win32]]
