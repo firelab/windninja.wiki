@@ -15,9 +15,9 @@ See `scripts/build_deps.sh` for a script to automate fetching/building/installin
 
 **Build GDAL (>= 1.11.1) with NetCDF support:**
 
-    wget http://download.osgeo.org/gdal/1.10.1/gdal-1.10.1.tar.gz
-    tar xvfz gdal-1.9.2.tar.gz
-    cd gdal-1.9.2 && ./configure
+    wget http://download.osgeo.org/gdal/1.11.1/gdal-1.11.1.tar.gz
+    tar xvfz gdal-1.11.1.tar.gz
+    cd gdal-1.11.1 && ./configure
 
 It should have found your system installed NetCDF, GEOS, and cURL. This is indicated several lines up from the bottom of the `./configure` output as "NetCDF support: yes", etc., if not, run `./configure` again using `--with-netcdf=/path/to/netcdf/prefix`, etc.
 
