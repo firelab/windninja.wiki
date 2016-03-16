@@ -9,3 +9,7 @@ WINDNINJA_DATA=/path/to/src/windninja/data make test
 To test if the NOMADS server code and server is operating properly, do this:
 
 WINDNINJA_DATA=/path/to/src/windninja/data ctest -R nomads
+
+To do the tests in parallel do this:
+
+WINDNINJA_DATA=/path/to/src/windninja/data ctest -j 6 -R nomads
