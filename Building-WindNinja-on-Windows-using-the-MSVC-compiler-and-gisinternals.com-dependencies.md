@@ -44,6 +44,10 @@ From `C:\src\x86\src\qt-everywhere-opensource-src-4.8.5` run:
 
 ## Build WindNinja
 
+Note: in order to generate a proper NINJA_SCM_VERSION value, git must be installed and GITCOMMAND must be set.
+
+Downloads: https://git-scm.com/downloads
+
 `cd` into `C:\src\windninja\build32` or `\build64` and run:
 
 `cmake-gui ../`
@@ -62,6 +66,7 @@ From `C:\src\x86\src\qt-everywhere-opensource-src-4.8.5` run:
     - Ungrouped Entries/ENABLE_GMTED = checked
     - Ungrouped Entries/FIRELAB_PACKAGE = checked (if building installer)
     - Ungrouped Entries/STABILITY = checked
+    - If necessary, set Ungrouped Entries/GITCOMMAND to `C:/Program Files/Git/cmd/git.exe` (default)
     - BUILD/BUILD_FETCH_DEM = checked
     - BUILD/BUILD_TESTING = unchecked
 8. Click `Configure`
