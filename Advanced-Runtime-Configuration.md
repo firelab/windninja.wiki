@@ -5,6 +5,13 @@ Some default values can be altered at runtime using environment variables or loc
 ## General
 
 * `NINJA_FILL_DEM_NO_DATA`: Attempt to fill no data values without checking with the user.  This *will* overwrite your input DEM.
+* `CPL_DEBUG`: Turn on additional output useful for debugging. For example, `CPL_DEBUG = NINJAFOAM` will turn on messages related to the conservation of mass and momentum solver.
+
+## Conservation of Mass and Momentum Solver
+
+* `NINJAFOAM_ITERATIONS`: Specify the number of solver iterations.
+* `NINJAFOAM_MESH_COUNT`: Specify the mesh count.
+* `WRITE_FOAM_FILES`: Exit normally at various stages of a simulation. Useful for debugging. 0 = generate the STL surface and write the OpenFOAM case files; 1 = write the mesh dict files, but do not generate the mesh; 2 = generate the mesh.
 
 ## Point Initialization
 
