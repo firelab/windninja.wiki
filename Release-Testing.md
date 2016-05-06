@@ -39,7 +39,3 @@ Each release should have a ticket with the following tests to be run:
 - [ ] Are version numbers correct
 
 - [ ] Do a CLI run
-Status:
-- :white_circle: -> to be run
-- :white_check_mark: -> passed
-- :red_circle: -> fail
