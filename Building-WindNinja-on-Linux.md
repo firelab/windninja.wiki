@@ -1,31 +1,12 @@
-## Install Third-Party Libraries
-
-See `scripts/build_deps.sh` for a script to automate fetching/building/installing third party libraries.
-
-**Install cURL, NetCDF, Qt, Boost, and GEOS:**
-
-    sudo apt-get install libcurl4-gnutls-dev libnetcdf-dev qt4-dev-tools libboost-program-options-dev libboost-date-time-dev libgeos-dev libboost-test-dev
-
-**Build proj:**
-
-    wget http://download.osgeo.org/proj/proj-4.8.0.tar.gz
-    tar xvfz proj-4.8.0.tar.gz
-    cd proj-4.8.0 && ./configure
-    make && sudo make install
-
-**Build GDAL (>= 1.11.1) with NetCDF support:**
-
-    wget http://download.osgeo.org/gdal/1.11.1/gdal-1.11.1.tar.gz
-    tar xvfz gdal-1.11.1.tar.gz
-    cd gdal-1.11.1 && ./configure
-
-It should have found your system installed NetCDF, GEOS, and cURL. This is indicated several lines up from the bottom of the `./configure` output as "NetCDF support: yes", etc., if not, run `./configure` again using `--with-netcdf=/path/to/netcdf/prefix`, etc.
-
-    make && sudo make install
-
 ## Get WindNinja Source
 
     git clone https://github.com/firelab/windninja.git 
+
+## Install Third-Party Libraries
+
+Run `scripts/build_deps.sh` to fetch, build, and install third party libraries.
+
+    cd windninja/scripts/ && ./build_deps.sh
 
 ## Start CMake
 
@@ -63,7 +44,7 @@ CMake will attempt to find all of the third party libraries needed for WindNinja
 
 If you have correctly configured in the cmake gui and clicked "generate", a Makefile will be built in the build directory. Next run:
 
-    make &&  sudo make install
+    make && sudo make install
 
 You may also need to run:
 
