@@ -27,6 +27,10 @@ Turn on one or both of the following options:
 * NINJA_QTGUI -- builds the WindNinja GUI
 * NINJA_CLI -- builds the WindNinja CLI
 
+If you plan to use the optional conservation of mass and momentum solver, set:
+
+* NINJAFOAM = ON
+
 The CMake build has several other general options which can be set:
 
 * CMAKE_BUILD_TYPE -- can be set to debug or release
@@ -59,4 +63,8 @@ make install should install all of the necessary WindNinja binaries and other fi
 As of WindNinja 2.2.0, the environment variable WINDNINJA_DATA must be set. This points to datasets that WindNinja needs to run certain functions. If the program is installed (i.e., with make install), it is likely that WindNinja will find the path. Otherwise, the environment variable will need to be set:
 
     export WINDNINJA_DATA=~/src/wind/windninja/data
+
+##(Optional) Install OpenFOAM 2.2.0
+
+If you want to use the optional conservation of mass and momentum solver, you will need to build and install OpenFOAM 2.2.0. Follow the instructions at http://openfoam.org/download/2-2-0-source/.
 
