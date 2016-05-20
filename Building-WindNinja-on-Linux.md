@@ -68,3 +68,14 @@ As of WindNinja 2.2.0, the environment variable WINDNINJA_DATA must be set. This
 
 If you want to use the optional conservation of mass and momentum solver, you will need to build and install OpenFOAM 2.2.0. Follow the instructions at http://openfoam.org/download/2-2-0-source/.
 
+Then build build our custom libraries and applications. For example:
+
+    mkdir -p $FOAM_RUN/../applications
+    cp -r ~/src/wind/windninja/src/ninjafoam/* $FOAM_RUN/../applications
+    cd $FOAM_RUN/../applications
+    wmake libso
+    cd utility/applyInit
+    wmake
+
+This should build an executable called applyInit in $FOAM_RUN/../platforms/linux64GccDPOpt/bin and a shared library called libWindNinja.so in $FOAM_RUN/../platforms/linux64GccDPOpt/lib.
+
