@@ -7,4 +7,8 @@ Currently WindNinja uses the following variables from a station, wind speed, win
 
 Station Fetcher only fetches information from the RAWS and NWS/FAA networks currently. For information on which networks are available via the Mesonet API see [mesonames.csv](https://github.com/firelab/windninja/blob/station-fetch/data/mesonames.csv) (located in the station-fetch branch under data).
 
+station-fetch also interprets NWS/FAA cloud codes as cloud cover through the following table
+<table>
+<tr><th>NOAA</th><th>Mesonet</th><th>okta</th><th>CloudCover</th></tr>
+
 
