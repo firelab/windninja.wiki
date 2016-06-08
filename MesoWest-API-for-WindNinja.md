@@ -10,5 +10,7 @@ Station Fetcher only fetches information from the RAWS and NWS/FAA networks curr
 station-fetch also interprets NWS/FAA cloud codes as cloud cover through the following table
 <table>
 <tr><th>NOAA</th><th>Mesonet</th><th>okta</th><th>CloudCover</th></tr>
+<tr><td>FEW</td><td>6</td><td>2/8</td><td>.25</td></tr>
+<tr><td>FEW</td><td>6</td><td>2/8</td><td>.25</td></tr>
 
 
