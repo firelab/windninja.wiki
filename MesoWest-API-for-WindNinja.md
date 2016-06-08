@@ -15,6 +15,7 @@ station-fetch also interprets NWS/FAA cloud codes as cloud cover through the fol
 <tr><td>BKN</td><td>3</td><td>6/8</td><td>75</td></tr>
 <tr><td>OVC</td><td>4</td><td>8/8</td><td>100</td></tr>
 <tr><td>CLR</td><td>1</td><td>0/8</td><td>0</td></tr>
+</table>
 
 For information on how this conversion was done and how it is used in station-fetch, 
 see this [Comment](https://github.com/firelab/windninja/blob/station-fetch/src/ninja/pointInitialization.cpp#L1045)
