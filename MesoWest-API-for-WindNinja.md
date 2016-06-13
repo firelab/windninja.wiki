@@ -33,9 +33,13 @@ All fetching types require a time period. If you want the latest data and a give
 
 If you know a station and its ID, simply set "fetch_type" to "single". and specify the station ID under "fetch_station_name"
 
+this will save the data to a file named "single.csv"
+
 ### Multiple Stations  
 
 For multiple stations set "fetch_type" to "multi" and specify the station IDs as a list under "fetch_station_name". For example: "kmso,katl,tr266".
+
+this will save the data to a file named "multi.csv"
 
 ### Point and Radius
 
@@ -43,6 +47,8 @@ For multiple stations set "fetch_type" to "multi" and specify the station IDs as
 2. Specify a station ID as the initial point under "fetch_station_name". 
 3. Specify a radius under "radius"
 4. Limit the number of stations fetched in the radius by setting "station_limit" to a value. Too many stations will generate an error by the Mesonet API. 
+
+this will save the data to a file named "point.csv"
 
 ### Latitude,Longitude Point and Radius
 
@@ -52,12 +58,17 @@ For multiple stations set "fetch_type" to "multi" and specify the station IDs as
 4. Specify a radius under "radius"
 5. Limit the number of stations fetched in the radius by setting "station_limit" to a value. Too many stations will generate an error by the Mesonet API.  
 
+this will saved the data to a file named "latlon.csv"
+
 ### Bounding Box
 
 1. Set "fetch_type" to "box".
 2. Specify the lower left latitude and longitude in the fields "box_lower_left_latitude" and "box_lower_left_longitude".
 3. Specify the upper right latitude longitude in the fields starting with "box_upper_right_"
 Note: Bounding Boxes cannot limit the number of stations it fetches, therefore specifying a very large box may generate an error by the Mesonet API. 
+
+this will save the data to a file named "box.csv"
+
 
 
 
