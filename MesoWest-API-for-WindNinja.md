@@ -46,7 +46,7 @@ For multiple stations set "fetch_type" to "multi" and specify the station IDs as
 
 ### Latitude,Longitude Point and Radius
 
-1. Set "fetch_type" to latlon.
+1. Set "fetch_type" to "latlon".
 2. Specify an initial latitude under "point_latitude"
 3. Specify an initial longitude under "point_longitude"
 4. Specify a radius under "radius"
@@ -54,7 +54,7 @@ For multiple stations set "fetch_type" to "multi" and specify the station IDs as
 
 ### Bounding Box
 
-1. Set "fetch_type" to box.
+1. Set "fetch_type" to "box".
 2. Specify the lower left latitude and longitude in the fields "box_lower_left_latitude" and "box_lower_left_longitude".
 3. Specify the upper right latitude longitude in the fields starting with "box_upper_right_"
 Note: Bounding Boxes cannot limit the number of stations it fetches, therefore specifying a very large box may generate an error by the Mesonet API. 
