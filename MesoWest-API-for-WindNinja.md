@@ -1,5 +1,5 @@
 # Mesonet API
-## Documentation
+## Mesonet API Documentation
 http://synopticlabs.org/api/mesonet/
 
 ## In WindNinja
@@ -19,6 +19,23 @@ station-fetch also interprets NWS/FAA cloud codes as cloud cover through the fol
 
 For information on how this conversion was done and how it is used in station-fetch, 
 see this [comment](https://github.com/firelab/windninja/blob/station-fetch/src/ninja/pointInitialization.cpp#L1077)
+
+## Using StationFetch
+
+StationFetch works by building a url to access the Mesonet API. The data is then downloaded and saved as a csv file.
+There are different ways of accessing and downloading data from the API. All of these can be specified in[stationFetch.cfg](https://github.com/firelab/windninja/blob/station-fetch/data/stationFetch.cfg).
+
+### For All Fetching Types
+
+All fetching types require a time period. If you want the latest data and a given number of hours back. Set "latest" to "true" and specify the number of hours for the field "forecast_duration". If you want a specific start and end time, set "latest" to "false" and use the "time" fields. "time_1_" is the start time and "time_2_" is the stop time. 
+
+### Single Station
+
+If you know a station and its ID, simply set "fetch_type" to "single". and specify the station ID under "fetch_station_name"
+
+### Multiple Stations  
+
+
 
 
 
