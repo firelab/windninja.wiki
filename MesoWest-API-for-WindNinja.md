@@ -18,7 +18,7 @@ station-fetch also interprets NWS/FAA cloud codes as cloud cover through the fol
 </table>
 
 For information on how this conversion was done and how it is used in station-fetch, 
-see this [comment](https://github.com/firelab/windninja/blob/station-fetch/src/ninja/pointInitialization.cpp#L1045)
+see this [comment](https://github.com/firelab/windninja/blob/station-fetch/src/ninja/pointInitialization.cpp#L1077)
 
 
 
