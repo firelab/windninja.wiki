@@ -22,6 +22,7 @@ Developer Documentation
 * [[Building WindNinja on Windows using the MSVC compiler]]
 * [[Building WindNinja on Windows using the MSVC compiler and gisinternals.com dependencies]]
 * [[WindNinja Tests]]
+* [[Coding Style ]]
 * [[Scalar transport]]
 * [[OpenFOAM for win32]]
 * [[MesoWest API for WindNinja]]
