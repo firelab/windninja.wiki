@@ -16,15 +16,27 @@ Another place to find WindNinja documentation is on WindNinja's distribution web
 What is the difference between WindNinja and WindWizard?
 --------------------------------------------------------
 
-[WindWizard](http://www.firelab.org/project/windwizard) is no longer available, the text below remains for historical reference.
+[WindWizard](http://www.firelab.org/project/windwizard) is no longer available. There is now an optional conservation of mass and momentum solver in WindNinja which replaces the functionality of WindWizard.
 
-There many differences between the 2 models.  One of the major differences is in the physics simulated.  WindWizard accounts for both conservation of mass and conservation of momentum, while WindNinja only includes conservation of mass.  The effect of not including conservation of momentum in the simulation in WindNinja is mainly that accuracy is reduced on the lee sides of hills/mountains.  WindNinja cannot account for eddies downwind of hills/mountains.  Another difference in physics between the 2 models is that WindNinja includes a diurnal flow contribution, but WindWizard doesn't.  The diurnal flow contribution is most important when the ambient wind is slow.  The differences in physics between the two models also lead to other differences, most notably simulation time.  WindNinja runs typically take 10 seconds to run, while WindWizard runs take 1-2 hours.  Another difference is cost.  WindNinja is free, and WindWizard costs $950 since it is sold by a commercial company.
+The physics in the WindWizard solver were based on proprietary software that required users to purchase a license. Because this severely hampered usability, WindWizard is no longer available. Instead, WindNinja has been upgraded to include the advanced physics previously included in WindWizard, but without the licensing fees. As of version 3.0, WindNinja includes an optional momentum solver that replaces the functionality of WindWizard. There are now two options for the solver (the number-crunching part of WindNinja): 1) conservation of mass and 2) conservation of mass and momentum. The conservation of mass option is the native, fast-running solver used in previous versions of WindNinja. The conservation of mass and momentum option is a new solver based on the OpenFOAM toolkit. OpenFOAM is free, open-source software for computational fluid dynamics (CFD) from the OpenFOAM Foundation: http://openfoam.org.
+
+The major differences, from a user’s perspective, between the two solvers are:
+
+* The conservation of mass solver runs much faster than the conservation of mass and momentum solver (less than a minute for conservation of mass compared to about 1 hour for conservation of mass and momentum).
+
+* The conservation of mass solver's approximation of the momentum equation is simpler and, at times, less accurate than that of the conservation of mass and momentum solver. This is mainly why the conservation of mass solver runs so much faster than the conservation of mass and momentum.
+ 
+* The conservation of mass simulations are normally less accurate during stronger winds on the lee sides of ridges and mountains where re-circulation eddies can occur.
+
+* The conservation of mass solver incorporates some non-neutral atmospheric stability effects, while the conservation of mass and momentum is only valid under near-neutral stability.
+
+* WindNinja has a feature that allows users to enter measured wind information at several locations to drive the flow. WindNinja will produce a wind field that matches the winds as these locations. This feature is not currently available for the conservation of mass and momentum solver. 
+
+* WindNinja has a feature that automatically fetches and uses coarser U.S. National Weather Service forecast model outputs to drive the flow. This feature is not currently available for the conservation of mass and momentum solver.
 
 Is WindNinja faster than WindWizard? How much?
 ----------------------------------------------
-[WindWizard](http://www.firelab.org/project/windwizard) is no longer available, the text below remains for historical reference. 
-
-WindNinja is MUCH faster than WindWizard.  A typical WindWizard run might take 1-2 hours, while a typical WindNinja run should be in the 8-45 second range.
+[WindWizard](http://www.firelab.org/project/windwizard) is no longer available. There is now an optional conservation of mass and momentum solver in WindNinja which replaces the functionality of WindWizard. The conservation of mass solver (the native WindNinja solver) runs much faster than the conservation of mass and momentum solver (less than a minute for conservation of mass compared to about 1 hour for conservation of mass and momentum).
 
 How do I view WindNinja outputs?
 --------------------------------
