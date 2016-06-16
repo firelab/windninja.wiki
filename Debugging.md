@@ -10,16 +10,14 @@ Set the environment variable `WRITE_FOAM_FILES` to end the run at various locati
 
 ## OpenFOAM work flow
     surfaceTransformPoints -translate "(0 0 10)" constant/triSurface/butte.stl constant/triSurface/butte_out.stl
-    surfaceCheck constant/triSurface/butte.stl
     blockMesh
     decomposePar -force
     mpiexec -np 4 moveDynamicMesh -parallel
     reconstructPar -latestTime
-    topoSet -dict system/topoSetDict
+    topoSet -dict system/topoSetDict 
     refineMesh -dict system/refineMeshDict
-    refineWalllayer -minZ 0.25
+    checkMesh -latestTime
     renumberMesh -latestTime -overwrite
-    checkMesh
     applyInit
     decomposePar -force
     mpiexec -np 4 simpleFoam -parallel
