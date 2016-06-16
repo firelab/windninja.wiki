@@ -14,11 +14,11 @@ This page documents the individual steps in a NinjaFOAM simulation. These steps 
 
 7. Run `moveDynamicMesh`, in parallel if more than once processor is available.
 
-8. Refine the near-surface layer with [`refineMesh`](https://github.com/firelab/windninja/wiki/refineMesh) and `refineWallLayer`. `refineMesh` refines the near-surface cells in all directions. `refineWallLayer` refines the near-surface layer in the z-direction only.
+8. Refine the near-surface layer with [`refineMesh`](https://github.com/firelab/windninja/wiki/refineMesh). This refines the near-surface cells in all directions.
 
-9. Call `renumberMesh`.
+9. Call `checkMesh` to check the current cell count. Repeat 8-9 until cell count meets our threshold.
 
-10. Call `checkMesh`.
+10. Call `renumberMesh`.
 
 11. Call `applyInit`. This applies the initial conditions.  
 
