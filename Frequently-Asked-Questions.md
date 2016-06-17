@@ -113,6 +113,8 @@ The best peer-reviewed reference is:
 
 Forthofer, J.M., Butler, B.W., Wagenbrenner, N.S., 2014. [A comparison of three approaches for simulating fine-scale surface winds in support of wildland fire management. Part I. Model formulation and comparison against measurements] (http://www.fs.fed.us/rm/pubs_other/rmrs_2014_forthofer_j001.pdf). Int. J. Wildland Fire. 23:969-981. 
 
+_Note: In this publication WindNinja is referred to as the "mass-conserving" model._
+
 Additional publications:
 ---------------------------------------------
 
