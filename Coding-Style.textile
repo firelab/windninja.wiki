@@ -1,5 +1,13 @@
 h1. C/C++ code style
 
+This is a legacy document.  Starting with WindNinja 3.1.0, WindNinja follows the LLVM style guide.  See #148 for links and more information.
+
+`clang-format` can be used to format code.  The default with no arguments can be used.  To force code conformance, install `scripts/git/pre-commit` in `.git/hooks`.  This will disallow non-conforming code commits (changes only).  You must install `clang-format` and update the name in the script (ubuntu uses clang-format-3.6 for example).
+
+Variable, type, enum, etc. naming will be updated ad-hoc, same as automatic style formatting.  New code should conform, and by 3.2 or there abouts, all code touched should conform.
+
+h1. ***DEPRECATED***
+
 h2. C++ usage
 
 Currently we use a limited set of C++ features:
