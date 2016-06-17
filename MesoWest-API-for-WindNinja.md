@@ -69,6 +69,10 @@ Note: Bounding Boxes cannot limit the number of stations it fetches, therefore s
 
 this will save the data to a file named "box.csv"
 
+### MesoWest API limits/restrictions
+
+There is currently a hard-coded limit of 100,000 station-hours (number-of-hours × number-of-stations).
+
 
 
 
