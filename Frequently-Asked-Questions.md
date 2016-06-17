@@ -41,7 +41,7 @@ Is WindNinja faster than WindWizard? How much?
 How do I view WindNinja outputs?
 --------------------------------
 
-There are several ways to view WindNinja outputs.  Probably the most convenient is to use Google Earth and WindNinja's KMZ output file (*.kmz).  Another way, if you have a FARSITE landscape file (*.lcp), is to use FlamMap with WindNinja's fire behavior output files (*.asc).  Last, you could use a GIS such as ArcView or ArcMap with WindNinja's shape file output files (*.shp, *.shx, *.dbf).  Instructions for plotting wind vectors using ArcView and ArcMap can be found within the help menu of WindNinja.
+There are several ways to view WindNinja outputs.  Probably the most convenient is to use Google Earth and WindNinja's KMZ output file (.kmz).  As of version 3.0, WindNinja can generate a GeoPDF output file (.pdf). GeoPDFs can be viewed in any PDF reader, but can also be viewed in GIS programs including the Avenza PDF Maps mobile application. Another way, if you have a FARSITE landscape file (.lcp), is to use FlamMap with WindNinja's fire behavior output files (.asc).  Last, you could use a GIS such as ArcView or ArcMap with WindNinja's shape file output files (.shp, .shx, .dbf).  Instructions for plotting wind vectors using ArcView and ArcMap can be found within the help menu of WindNinja.
 
 What elevation file formats does WindNinja accept?
 --------------------------------------------------
@@ -66,7 +66,7 @@ What happens if I don't have GIS projection information with my elevation file?
 
 ### Pre-2.3.0:
 
-Without projection information, you can still use WindNinja but some options will not be available.  Specifically, you won't be able to make Google Earth output files (*.kmz).  Also, if you want to do a diurnal simulation, you will have to manually enter a latitude and longitude for your area (with projection information WindNinja can automatically find the latitude and longitude for you).
+Without projection information, you can still use WindNinja but some options will not be available.  Specifically, you won't be able to make Google Earth output files (.kmz).  Also, if you want to do a diurnal simulation, you will have to manually enter a latitude and longitude for your area (with projection information WindNinja can automatically find the latitude and longitude for you).
 
 ### 2.3.0 and after
 
@@ -75,20 +75,19 @@ WindNinja *requires* projection information with your DEM.
 What are the requirements for elevation files?
 ----------------------------------------------
 
-First, the elevation file must be one of the allowable file formats (Arc/Info ASCII Raster (*.asc), FARSITE landscape file (*.lcp), GeoTiff (*.tif), ERDAS IMAGINE (*.img)).  Second, the elevation file must not have any areas without data (NO_DATA values).  See WindNinja Tutorial 1 in the help menu for more information about common reasons for having NO_DATA values and ways to fix these problems.  Third, elevation files must not be too large in extent.  We generally recommend that elevation files should be less than 50x50 km (about 30x30 miles).  Fourth, elevation files must be in units of meters.  This means both the horizontal and vertical units.  Last, if WindNinja 2.3.0 or newer is used, it must be georeferenced in a projected coordinate system.
+First, the elevation file must be one of the allowable file formats (Arc/Info ASCII Raster (.asc), FARSITE landscape file (.lcp), GeoTiff (.tif), ERDAS IMAGINE (.img)).  Second, the elevation file must not have any areas without data (NO_DATA values).  See WindNinja Tutorial 1 in the help menu for more information about common reasons for having NO_DATA values and ways to fix these problems.  Third, elevation files must not be too large in extent.  We generally recommend that elevation files should be less than 50x50 km (about 30x30 miles).  Fourth, elevation files must be in units of meters.  This means both the horizontal and vertical units.  Last, if WindNinja 2.3.0 or newer is used, it must be georeferenced in a projected coordinate system.
 
 If I use a coarse (say 90m) DEM, can I simulate a larger area?
 --------------------------------------------------------------
  
-The DEM resolution is really not so much the issue, it is the computational resolution of the wind simulation.  [WindWizard](http://www.firelab.org/project/windwizard) and WindNinja both resample the DEM to build their internal computational resolution, which is the resolution of the actual wind simulation.  This computational resolution is the limiting factor in simulations when it comes to computational time and computational memory (running out of computer RAM).  The choice of computational resolution should be such that the terrain is adequately resolved for the wind simulation, meaning that the scale of terrain that you want to resolve is resolved.  For example, if you want to resolve all terrain features of a certain size, say hills of horizontal size of around 100 meters, then the computational resolution should probably be at least 10 to 30 meters so that there are several cells on the 100 meter hills.  And so the computational resolution choice is probably really a function of the terrain.  "Smoother" terrains with large average distances between hills/ridges could use larger cell sizes than "rougher" terrain.
+The DEM resolution is really not so much the issue, it is the computational resolution of the wind simulation.   WindNinja resamples the DEM to build the internal computational resolution, which is the resolution of the actual wind simulation.  This computational resolution is the limiting factor in simulations when it comes to computational time and computational memory (running out of computer RAM).  The choice of computational resolution should be such that the terrain is adequately resolved for the wind simulation, meaning that the scale of terrain that you want to resolve is resolved.  For example, if you want to resolve all terrain features of a certain size, say hills of horizontal size of around 100 meters, then the computational resolution should probably be at least 10 to 30 meters so that there are several cells on the 100 meter hills.  And so the computational resolution choice is probably really a function of the terrain.  "Smoother" terrains with large average distances between hills/ridges could use larger cell sizes than "rougher" terrain.
 
-Through experience, we've found that 100 to 300 meter computational (mesh) resolutions are usually adequate for most terrains.  In WindWizard and WindNinja this can be obtained by choosing "fine" for mesh resolution and keeping the DEM extent to less than 40-50 km on a side.  In WindNinja, the user can choose "custom" for resolution and manually enter a computational cell size in meters.  Since WindNinja uses significantly less memory than WindWizard, you could play around with a larger DEM (say 100 km by 100 km) and manually set the computational (mesh) resolution.  The limiting factor will be computer RAM, at some point you'll run out (more specifically, you'll probably run into the Windows 32-bit operating system imposed limit of 2 Gb).  On our list of WindNinja upgrades is to build a 64-bit version, which would allow users to simulate very large terrains, over the 2 Gb limit on a computer with a 64-bit operating system.
+Through experience, we've found that 100 to 300 meter computational (mesh) resolutions are usually adequate for most terrains.  This can be obtained by choosing "fine" for mesh resolution and keeping the DEM extent to less than 40-50 km on a side.  The user can choose "custom" for resolution and manually enter a computational cell size in meters.  You could play around with a larger DEM (say 100 km by 100 km) and manually set the computational (mesh) resolution.  The limiting factor will be computer RAM, at some point you'll run out.
 
 Have you compared results with different grid resolutions to know if it markedly changes wind behavior?
 ------------------------------------------------------------------------------------------------------- 
 
-We have.  For an example and discussion, you could look at the images on pages 30-31 of Jason Forthofer's master's thesis available [here](http://www.firelab.org/document/forthofer-thesis).  Note that this terrain is fairly gentle though...  The appropriate grid resolution is dependent on the specific terrain and what winds you want to resolve.
-Probably one of the best things to do is to experiment with different computational (mesh) resolutions for your terrain to see how much difference there is (sensitivity).
+We have.  For an example and discussion, you could look at the images on pages 30-31 of Jason Forthofer's master's thesis available [here](http://www.firelab.org/document/forthofer-thesis).  Note that this terrain is fairly gentle though.  The appropriate grid resolution is dependent on the specific terrain and what winds you want to resolve. Probably one of the best things to do is to experiment with different computational (mesh) resolutions for your terrain to see how much difference there is (sensitivity).
 
 Is WindNinja accurate along the borders of the modeling domain?
 ---------------------------------------------------------------
@@ -98,14 +97,14 @@ As with most numerical models of this type, winds along the border of the modeli
 Are there any issues about using the model at fine scales?
 ----------------------------------------------------------
 
-*Say I'd like to use it to model the wind over a lot of about 100 hectares which has a fairly complex topography - is WindNinja ok to use with (say) 10m grid DEMs?*
+*Say I'd like to use it to model the wind over an area of about 100 hectares which has a fairly complex topography - is WindNinja ok to use with (say) 10 m grid DEMs?*
  
 There shouldn't be any issues, although WindNinja hasn't been tested much at this scale.
 
 Any insights on how well WindNinja captures flow eddies?
 --------------------------------------------------------
 
-Because of how WindNinja simulates momentum, it cannot capture eddies (reversed flow) at all.  Instead you will just see very low wind speeds in these areas, but not reversed direction.
+Because of how the conservation of mass solver (the native solver) simulates momentum, it cannot capture eddies (reversed flow) at all.  Instead you will just see very low wind speeds in these areas, but not reversed direction. The conservation of mass and momentum solver (available since version 3.0) will capture eddies in the flow field. We are in the process of evaluating the conservation of mass and momentum solver, including its ability to resolve lee-side eddies, against field observations in complex terrain.
 
 How should I cite the model in a publication?
 ---------------------------------------------
@@ -117,7 +116,7 @@ Forthofer, J.M., Butler, B.W., Wagenbrenner, N.S., 2014. [A comparison of three 
 Additional publications:
 ---------------------------------------------
 
-Wagenbrenner, N.S., Forthofer, J.M., Lamb, B.K., Shannon, K.S., Butler, B.W., 2016. [Downscaling surface wind predictions from numerical weather prediction models in complex terrain with WindNinja] (http://www.atmos-chem-phys-discuss.net/acp-2015-761/acp-2015-761.pdf). Atmos. Chem. Phys. Discuss., doi:10.5194/acp-2015-761.
+Wagenbrenner, N.S., Forthofer, J.M., Lamb, B.K., Shannon, K.S., Butler, B.W., 2016. [Downscaling surface wind predictions from numerical weather prediction models in complex terrain with WindNinja] (http://www.atmos-chem-phys-discuss.net/acp-2015-761/acp-2015-761.pdf). Atmos. Chem. Phys. 16:5229-5241, doi:10.5194/acp-16-5229-2016.
 
 Forthofer, J.M., Butler, B.W., McHugh, C.W., Finney, M.A., Bradshaw, L.S., Stratton, R.D., Shannon, K.S., Wagenbrenner, N.S., 2014. [A comparison on three approaches for simulating fine-scale surface winds in support of wildland fire management. Part II. An exploratory study of the effect of simulated winds on fire growth simulations] (https://www.researchgate.net/profile/Natalie_Wagenbrenner/publication/264824467_A_comparison_of_three_approaches_for_simulating_fine-scale_surface_winds_in_support_of_wildland_fire_management._Part_II._An_exploratory_study_of_the_effect_of_simulated_winds_on_fire_growth_simulations/links/53f249070cf2bc0c40e74781.pdf). Int. J. Wildland Fire. 23:982-994.
 
