@@ -116,7 +116,7 @@ Forthofer, J.M., Butler, B.W., Wagenbrenner, N.S., 2014. [A comparison of three 
 Additional publications:
 ---------------------------------------------
 
-Wagenbrenner, N.S., Forthofer, J.M., Lamb, B.K., Shannon, K.S., Butler, B.W., 2016. [Downscaling surface wind predictions from numerical weather prediction models in complex terrain with WindNinja] (http://www.atmos-chem-phys-discuss.net/acp-2015-761/acp-2015-761.pdf). Atmos. Chem. Phys. 16:5229-5241, doi:10.5194/acp-16-5229-2016.
+Wagenbrenner, N.S., Forthofer, J.M., Lamb, B.K., Shannon, K.S., Butler, B.W., 2016. [Downscaling surface wind predictions from numerical weather prediction models in complex terrain with WindNinja] (http://www.atmos-chem-phys.net/16/5229/2016/acp-16-5229-2016.pdf). Atmos. Chem. Phys. 16:5229-5241, doi:10.5194/acp-16-5229-2016.
 
 Forthofer, J.M., Butler, B.W., McHugh, C.W., Finney, M.A., Bradshaw, L.S., Stratton, R.D., Shannon, K.S., Wagenbrenner, N.S., 2014. [A comparison on three approaches for simulating fine-scale surface winds in support of wildland fire management. Part II. An exploratory study of the effect of simulated winds on fire growth simulations] (https://www.researchgate.net/profile/Natalie_Wagenbrenner/publication/264824467_A_comparison_of_three_approaches_for_simulating_fine-scale_surface_winds_in_support_of_wildland_fire_management._Part_II._An_exploratory_study_of_the_effect_of_simulated_winds_on_fire_growth_simulations/links/53f249070cf2bc0c40e74781.pdf). Int. J. Wildland Fire. 23:982-994.
 
