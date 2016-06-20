@@ -4,7 +4,9 @@ Frequently Asked Questions about WindNinja
 How do I install WindNinja?
 ---------------------------
 
-Installing WindNinja is very simple.  First, download the installer from [firelab.org](http://www.firelab.org/windninja) and save it to your computer.  Then, double-click on the installer in this saved location.  Follow the installation instructions in the window that opens.  Once installed, use the Start menu to start WindNinja.
+__Windows__: Download the installer from [firelab.org](http://www.firelab.org/windninja) and save it to your computer.  Then, double-click on the installer in this saved location.  Follow the installation instructions in the window that opens.  Once installed, use the Start menu to start WindNinja.
+
+__Linux__: Follow the instructions on [building from source](https://github.com/firelab/windninja/wiki/Building-WindNinja-on-Linux).
 
 Where can documentation about running WindNinja be found?
 ---------------------------------------------------------
