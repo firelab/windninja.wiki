@@ -25,6 +25,12 @@ see this [comment](https://github.com/firelab/windninja/blob/station-fetch/src/n
 StationFetch works by building a url to access the Mesonet API. The data is then downloaded and saved as a csv file.
 There are different ways of accessing and downloading data from the API. All of these can be specified in[stationFetch.cfg](https://github.com/firelab/windninja/blob/station-fetch/data/stationFetch.cfg).
 
+## New DEM Fetch
+
+Station Fetch currently only works by reading in the bounds from the DEM file provided for a simulation, below information is not outdated, but not currently active.
+
+
+
 ### For All Fetching Types
 
 All fetching types require a time period. If you want the latest data and a given number of hours back. Set "latest" to "true" and specify the number of hours for the field "forecast_duration". If you want a specific start and end time, set "latest" to "false" and use the "time" fields. "time_1_" is the start time and "time_2_" is the stop time. 
