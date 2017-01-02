@@ -3,7 +3,7 @@
     git clone https://github.com/firelab/windninja.git 
 
 ## Install Third-Party Libraries
-_Note: These instructions are specific to Ubuntu, but building on other distributions is possible as well. See the steps in `scripts/build_deps.sh`._
+_Note: These instructions are specific to Ubuntu 16.04, but building on other distributions is possible as well. See the steps in `scripts/build_deps.sh`._
 
 Run `scripts/build_deps.sh` to fetch, build, and install third party libraries.
 
