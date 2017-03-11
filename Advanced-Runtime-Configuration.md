@@ -19,6 +19,9 @@ Some default values can be altered at runtime using environment variables or loc
 * `NINJA_POINT_MAX_MATCH_ITERS`: Maximum outer 'loops' to try to solve a point initialization.
 * `NINJA_POINT_INV_DIST_WEIGHT`: Inverse distance weighting used for point initialization, 1.0 -> inverse distance, 2.0 -> inversed distance squared, etc.
 
+## Google Maps API
+* `ENABLE_QWEBINSPECTOR`: Enable the QWebInspector for debugging the Google Maps widget. 
+
 ## Landfire client
 
 * `LCP_DOWNLOAD_WAIT`: Time in seconds between attempts to contact the landfire server.
