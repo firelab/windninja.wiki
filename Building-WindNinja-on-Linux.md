@@ -65,7 +65,7 @@ As of WindNinja 2.2.0, the environment variable WINDNINJA_DATA must be set. This
 
     export WINDNINJA_DATA=~/src/wind/windninja/data
 
-##(Optional) Install OpenFOAM 2.2.0
+## (Optional) Install OpenFOAM 2.2.0
 
 If you want to use the optional conservation of mass and momentum solver, you will need to build and install OpenFOAM 2.2.0. Follow the instructions at http://openfoam.org/download/2-2-0-source/.
 
