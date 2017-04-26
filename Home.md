@@ -22,6 +22,7 @@ Developer Documentation
 * [[Building WindNinja on Linux]]
 * [[Building WindNinja on Windows using the MSVC compiler]]
 * [[Building WindNinja on Windows using the MSVC compiler and gisinternals.com dependencies]]
+* [[Releasing WindNinja]]
 * [[WindNinja Tests]]
 * [[Coding Style ]]
 * [[Scalar transport]]
