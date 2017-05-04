@@ -99,7 +99,7 @@ Be sure the correct QT version is being used and add a few fixes.
     cd $WM_THIRD_PARTY_DIR
     export QT_SELECT=qt4
     sed -i -e 's=//#define GLX_GLXEXT_LEGACY=#define GLX_GLXEXT_LEGACY=' \
-  ParaView-3.12.0/VTK/Rendering/vtkXOpenGLRenderWindow.cxx
+    ParaView-3.12.0/VTK/Rendering/vtkXOpenGLRenderWindow.cxx
 
 Build all third-party libraries:
 
