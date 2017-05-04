@@ -69,7 +69,7 @@ As of WindNinja 2.2.0, the environment variable WINDNINJA_DATA must be set. This
 
 If you want to use the optional conservation of mass and momentum solver, you will need to build and install OpenFOAM 2.2.0. Follow the instructions at http://openfoam.org/download/2-2-0-source/.
 
-Ubuntu 16.04 requires the following fix prior to OpenFOAM compilation:
+Ubuntu 16.04 requires the following fix prior to OpenFOAM compilation (see here for details: https://bugs.openfoam.org/view.php?id=1974):
 
     #Go into OpenFOAM's main source folder
     cd $WM_PROJECT_DIR
