@@ -69,7 +69,9 @@ As of WindNinja 2.2.0, the environment variable WINDNINJA_DATA must be set. This
 
 If you want to use the optional conservation of mass and momentum solver, you will need to build and install OpenFOAM 2.2.0. Follow the instructions at http://openfoam.org/download/2-2-0-source/.
 
-Ubuntu 16.04 requires the following fix prior to OpenFOAM compilation (see here for details: https://bugs.openfoam.org/view.php?id=1974):
+### **Ubuntu 16.04 requires several fixes** prior to compilation of OpenFOAM-2.2.0 and ThirdParty-2.2.0. 
+
+**Before compiling OpenFOAM** (details: https://bugs.openfoam.org/view.php?id=1974):
 
     #Go into OpenFOAM's main source folder
     cd $WM_PROJECT_DIR
@@ -78,7 +80,39 @@ Ubuntu 16.04 requires the following fix prior to OpenFOAM compilation (see here 
     find src applications -name "*.L" -type f | xargs sed -i -e 's=
     (YY\_FLEX\_SUBMINOR\_VERSION\)=YY_FLEX_MINOR_VERSION < 6 \&\& \1='
 
-Then build our custom libraries and applications. For example:
+**Before compiling ThirdParty** (details: https://openfoamwiki.net/index.php/Installation/Linux/OpenFOAM-2.2.2/Ubuntu):
+
+The CMake version in 16.04 is too new, so do a custom build.
+
+    cd $WM_THIRD_PARTY_DIR
+    wget "https://raw.github.com/wyldckat/scripts4OpenFOAM3rdParty/master/getCmake"
+    chmod +x getCmake
+    sed -i -e 's=\.3=.12.1=' getCmake
+    ./getCmake
+    ./makeCmake cmake-2.8.12.1
+    foam
+    sed -i -e 's=cmake-2\.8\.4=cmake-2.8.12.1 cmake-2.8.4=' etc/config/paraview.sh
+    wmSET $FOAM_SETTINGS
+
+Be sure the correct QT version is being used and add a few fixes.
+
+    cd $WM_THIRD_PARTY_DIR
+    export QT_SELECT=qt4
+    sed -i -e 's=//#define GLX_GLXEXT_LEGACY=#define GLX_GLXEXT_LEGACY=' \
+  ParaView-3.12.0/VTK/Rendering/vtkXOpenGLRenderWindow.cxx
+
+Build ParaView:
+
+    ./makeParaView > log.makePV 2>&1
+
+Update the shell environment and build the plugins
+
+    cd $FOAM_UTILITIES/postProcessing/graphics/PV3Readers 
+    wmSET $FOAM_SETTINGS
+    ./Allwclean 
+    ./Allwmake
+
+### Finally, build our custom libraries and applications. For example:
 
     mkdir -p $FOAM_RUN/../applications
     cp -r ~/src/wind/windninja/src/ninjafoam/* $FOAM_RUN/../applications
