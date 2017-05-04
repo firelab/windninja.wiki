@@ -101,9 +101,9 @@ Be sure the correct QT version is being used and add a few fixes.
     sed -i -e 's=//#define GLX_GLXEXT_LEGACY=#define GLX_GLXEXT_LEGACY=' \
   ParaView-3.12.0/VTK/Rendering/vtkXOpenGLRenderWindow.cxx
 
-Build ParaView:
+Build all third-party libraries:
 
-    ./makeParaView > log.makePV 2>&1
+    ./Allwmake > log.makeAll 2>&1
 
 Update the shell environment and build the plugins
 
