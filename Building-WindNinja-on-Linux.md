@@ -113,11 +113,6 @@ Update the shell environment and build the plugins
     ./Allwclean 
     ./Allwmake
 
-You may also need to create a symbolic link to the correct libmpi, for example:
-
-    cd /usr/lib
-    ln -s libmpi.so libmpi.so.1
-
 Test with `blockMesh --help`.
 
 ### Finally, build our custom libraries and applications. For example:
