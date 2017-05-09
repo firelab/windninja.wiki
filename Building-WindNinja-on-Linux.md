@@ -77,8 +77,7 @@ If you want to use the optional conservation of mass and momentum solver, you wi
     cd $WM_PROJECT_DIR
  
     #Change how the flex version is checked
-    find src applications -name "*.L" -type f | xargs sed -i -e 's=
-    (YY\_FLEX\_SUBMINOR\_VERSION\)=YY_FLEX_MINOR_VERSION < 6 \&\& \1='
+    find src applications -name "*.L" -type f | xargs sed -i -e 's=\(YY\_FLEX\_SUBMINOR\_VERSION\)=YY_FLEX_MINOR_VERSION < 6 \&\& \1='
 
 **Before compiling ThirdParty** (details: https://openfoamwiki.net/index.php/Installation/Linux/OpenFOAM-2.2.2/Ubuntu):
 
