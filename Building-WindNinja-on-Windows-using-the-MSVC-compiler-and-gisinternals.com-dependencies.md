@@ -74,7 +74,8 @@ Downloads: https://git-scm.com/downloads
 10. Click `Configure`
 9. Append `/DNINJA_ENABLE_CALL_HOME` to the `CMAKE/CMAKE_CXX_FLAGS` entry.
 10. Click `Configure`
-11. Click `Generate`
-12. Set the Google Maps API key in `/data/map.htm`.
-13. Run `nmake` in the console
-14. Optionally run `nmake package`
+11. Set `FOAM_MINGW_PATH` to `C:/src/windninja/OpenFOAM-2.2.x/`
+12. Click `Generate`
+13. Set the Google Maps API key in `/data/map.htm`.
+14. Run `nmake` in the console
+15. Optionally run `nmake package`
