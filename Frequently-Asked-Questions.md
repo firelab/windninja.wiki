@@ -104,6 +104,15 @@ Any insights on how well WindNinja captures flow eddies?
 
 Because of how the conservation of mass solver (the native solver) simulates momentum, it cannot capture eddies (reversed flow) at all.  Instead you will just see very low wind speeds in these areas, but not reversed direction. The conservation of mass and momentum solver (available since version 3.0) will capture eddies in the flow field. We are in the process of evaluating the conservation of mass and momentum solver, including its ability to resolve lee-side eddies, against field observations in complex terrain.
 
+Can I initialize WindNinja with an archived model forecast (i.e., a past-cast)?
+-------------------------------------------------------------------------------
+
+Yes, but only if it is a WRF-ARW forecast in NetCDF format ("wrfout*"). See Tutorial 4 for details.
+
+WindNinja can't be initialized with other types of archived forecasts. This includes the NCEP model forecasts (e.g., NAM, GFS). This is because the structure of the archived model files is different than that of the corresponding forecast files that WindNinja downloads from the NOMADS and UCAR servers. This can be differences in file format (e.g., NetCDF vs GRIB), but also includes differences in variable names, variable order, the way the time variable is encoded, etc. It would be difficult for WindNinja to handle all possible model formats, especially because the formats often change as newer versions of the models go into production.
+
+Many of the operational models use WRF as their underlying model (e.g., HRRR, NAM). WRF is also widely used in the research community, which is why we enabled initialization with this format. 
+
 How should I cite the model in a publication?
 ---------------------------------------------
  
