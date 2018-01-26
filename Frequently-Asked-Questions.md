@@ -107,7 +107,7 @@ Because of how the conservation of mass solver (the native solver) simulates mom
 Can I initialize WindNinja with an archived model forecast (i.e., a past-cast)?
 -------------------------------------------------------------------------------
 
-Yes, but only if it is a WRF-ARW forecast in NetCDF format ("wrfout*"). See Tutorial 4 for details.
+Yes, but only if it is a WRF-ARW forecast in NetCDF format ("wrfout*"). See [Tutorial 4](http://firelab.github.io/windninja/pdf/WindNinja_tutorial4.pdf) for details.
 
 WindNinja can't be initialized with other types of archived forecasts. This includes the NCEP model forecasts (e.g., NAM, GFS). This is because the structure of the archived model files is different than that of the corresponding forecast files that WindNinja downloads from the NOMADS and UCAR servers. This can be differences in file format (e.g., NetCDF vs GRIB), but also includes differences in variable names, variable order, the way the time variable is encoded, etc. It would be difficult for WindNinja to handle all possible model formats, especially because the formats often change as newer versions of the models go into production.
 
