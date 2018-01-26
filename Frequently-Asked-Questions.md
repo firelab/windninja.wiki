@@ -30,11 +30,7 @@ The major differences, from a user’s perspective, between the two solvers are:
  
 * The conservation of mass simulations are normally less accurate during stronger winds on the lee sides of ridges and mountains where re-circulation eddies can occur.
 
-* The conservation of mass solver incorporates some non-neutral atmospheric stability effects, while the conservation of mass and momentum is only valid under near-neutral stability.
-
 * WindNinja has a feature that allows users to enter measured wind information at several locations to drive the flow. WindNinja will produce a wind field that matches the winds as these locations. This feature is not currently available for the conservation of mass and momentum solver. 
-
-* WindNinja has a feature that automatically fetches and uses coarser U.S. National Weather Service forecast model outputs to drive the flow. This feature is not currently available for the conservation of mass and momentum solver.
 
 Is WindNinja faster than WindWizard? How much?
 ----------------------------------------------
