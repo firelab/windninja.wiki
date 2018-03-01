@@ -13,7 +13,8 @@ Where can documentation about running WindNinja be found?
 
 Much of the available documentation is included in the WindNinja installation.  To find this, first install WindNinja.  Next, go to Start->Programs->WindNinja-x.x.x.  Here you will find links to the included documentation, which includes tutorials, elevation file download instructions, wind vector viewing instructions, and example elevation files.
 
-Another place to find WindNinja documentation is on WindNinja's distribution web site:  http://www.firelab.org/windninja
+Another place to find WindNinja documentation is on the WindNinja web site:
+http://firelab.github.io/windninja/tutorial/
 
 What is the difference between WindNinja and WindWizard?
 --------------------------------------------------------
