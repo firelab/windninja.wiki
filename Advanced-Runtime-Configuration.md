@@ -67,7 +67,7 @@ Some default values can be altered at runtime using environment variables or loc
 * `NOMADS_HTTP_TIMEOUT` The timeout in seconds for a request (default 20)
 
 ## GDAL
-* A number of GDAL Configuration options are used in WindNinja, more information on these options are available [here.](https://trac.osgeo.org/gdal/wiki/ConfigOptions)
+* A number of GDAL Configuration options are used in WindNinja, more information on these options is available [here.](https://trac.osgeo.org/gdal/wiki/ConfigOptions)
 
 ## Miscellaneous
 * `GTIFF_DIRECT_IO` :
