@@ -6,12 +6,28 @@ Some default values can be altered at runtime using environment variables or loc
 
 * `NINJA_FILL_DEM_NO_DATA`: Attempt to fill no data values without checking with the user.  This *will* overwrite your input DEM.
 * `CPL_DEBUG`: Turn on additional output useful for debugging. For example, `CPL_DEBUG = NINJAFOAM` will turn on messages related to the conservation of mass and momentum solver.
+* `WINDNINJA_DATA` : Specify the Windninja data path.
+
+
+##### CPL_DEBUG Options
+* `STATION_FETCH` : Debugging information related to fetching weather station data, weather station interpolation and point Initialization.
+* `NINJA` : Solver Related Debugging information and messages.
+* `WINDNINJA` : General Debugging information and messages.
+* `STABILITY` : Messages related to the atmospheric stability model.
+* `DUST` : Dust messages.
+* `NINJAFOAM` : messages related to the conservation of mass and momentum solver.
+* `NOMADS` : messages related to weather model fetching.
+* `WX_MODEL_INITIALIZATION` : Messages related to weather model initialization.
+* `MOBILE_APP` : Messages related to the mobile app.
+* `GTIFF` : Messages related to writing a GeoTIFF
 
 ## Conservation of Mass and Momentum Solver
 
 * `NINJAFOAM_ITERATIONS`: Specify the number of solver iterations.
 * `NINJAFOAM_MESH_COUNT`: Specify the mesh count.
 * `WRITE_FOAM_FILES`: Exit normally at various stages of a simulation. Useful for debugging. 0 = generate the STL surface and write the OpenFOAM case files; 1 = write the mesh dict files, but do not generate the mesh; 2 = generate the mesh.
+* `NINJAFOAM_USE_GDALGRID` : If set to YES Sample a point cloud and create a 2-band GDALDataset of U and V values, use function SampleCloudGrid(), else: use function SampleCloud()
+* `NINJAFOAM_USE_SURFACE_TRANSFORM_POINTS` : if set to YES, will not use NinjaElevationToStl to create the output surface.
 
 ## Point Initialization
 
@@ -19,8 +35,16 @@ Some default values can be altered at runtime using environment variables or loc
 * `NINJA_POINT_MAX_MATCH_ITERS`: Maximum outer 'loops' to try to solve a point initialization.
 * `NINJA_POINT_INV_DIST_WEIGHT`: Inverse distance weighting used for point initialization, 1.0 -> inverse distance, 2.0 -> inversed distance squared, etc.
 
+* `WRITE_CSV` : Writes an interpolated weather station csv.
+* `FETCH_METADATA` : Fetch Weather Station Metadata from the Mesonet API.
+* `CHANGE_DATE_TIME` : Change the date and time for a single step simulation.
+* `CUSTOM_API_KEY` : Specify a custom api token for fetching weather stations. Built in token restrictions do not apply to custom keys.
+
 ## Google Maps API
-* `ENABLE_QWEBINSPECTOR`: Enable the QWebInspector for debugging the Google Maps widget. 
+* `ENABLE_QWEBINSPECTOR`: Enable the QWebInspector for debugging the Google Maps widget.
+
+## DEM Downloader
+* `SURF_FETCH_EXTRACT_BLOCK_SIZE` : Extract the Block Size
 
 ## Landfire client
 
@@ -36,5 +60,24 @@ Some default values can be altered at runtime using environment variables or loc
 * `NINJA_DISABLE_THREDDS_UPDATE`: don't try to download thredds update file on start up if it's set to `ON`.  Note that this is completely disabled if `DISABLE_THREDDS_UPDATE` is set to `ON` in cmake.
 
 ### NOMADS Client
+
+* `NOMADS_THREAD_COUNT` number of threads to use to download files from nomads(default: 4).  You can get good speed up from a ratio of 1:1 threads per file to 1:4.
+* `NOMADS_MAX_FCST_REWIND` number of forecast runs to go back in time to try   and get a full forecast(default: 2).
+* `NOMADS_VSI_BLOCK_SIZE` If NOMADS_USE_VSI_READ is set to ON in cmake, this is  the chunk size that is read in each download(default: 512).
+* `NOMADS_HTTP_TIMEOUT` The timeout in seconds for a request (default 20)
+
+## GDAL
+* A number of GDAL Configuration options are used in WindNinja, more information on these options are available [here.](https://trac.osgeo.org/gdal/wiki/ConfigOptions)
+
+## Miscellaneous
+* `GTIFF_DIRECT_IO` :
+* `CPL_VSIL_CURL_ALLOWED_EXTENSIONS` : Set the allowed exentsions for CURL.
+* `LIBKML_USE_DOC.KML` : If TRUE create a root doc.kml
+* `CPL_TMPDIR` : Force the Temporary working directory to a specific location (see line ~380 in NinjaArmy.cpp)
+* `CPLTMPDIR` : Force the Temporary working directory to a specific location  
+* `TEMP` : Force the Temporary working directory to a specific location
+* `VSI_CACHE` : Disable VSI caching, this breaks nomads downloader if it's on (default is false)
+* `MPI_BUFFER_SIZE` : Change the MPI Buffer size
+* `NINJA_DISABLE_CALL_HOME` : Disable call home.
 
 See the [NOMADS documentation](https://github.com/firelab/windninja/blob/master/doc/nomads.md) for options.
