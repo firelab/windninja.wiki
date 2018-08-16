@@ -17,6 +17,10 @@ This build directory is where all of the build-related files will be located (ex
 
     cd ~/src/wind/build && cmake-gui ../windninja
 
+or 
+
+    cd ~/src/wind/build && ccmake ../windninja
+
 Select configure to start the process of setting options and identifying locations of third party libraries, etc. If asked to "Specify the generator for this project" select Unix Makefiles and choose "Use default native compilers".
 
 The general procedure to be used in the cmake gui is to edit the "Value" fields in the Name/Value pair list appropriately, then click the configure button. This procedure must be typically done in an iterative fashion (multiple times) as one edit may add additional requirements. Read below for the possible Options available.
