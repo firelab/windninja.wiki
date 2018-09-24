@@ -204,15 +204,19 @@ Run
 
 `nmake –f makefile.vc install`
 
-## Building Qt
+## Building Qt with OpenSSL support
 
 **NOTE**: Building qt-4.8.5 with VS2013 requires the following changes:
 
 http://stackoverflow.com/questions/18080625/qt-4-8-visual-studio-2013-compiling-error
 
+Download the openssl-1.0.1u-vs2010 binaries to `C:\src`:
+
+https://www.npcglib.org/~stathis/blog/precompiled-openssl/
+
 From `C:\src\x86\src\qt-everywhere-opensource-src-4.8.5` run:
 
-`configure -prefix C:\src\x86 -opensource`
+    configure -prefix C:\src\x64 -opensource -openssl -I C:\src\openssl-1.0.1u-vs2010\include64 -L C:\src\openssl-1.0.1u-vs2010\lib64
 
 `nmake`
 
