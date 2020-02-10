@@ -1,4 +1,4 @@
-This is a bare bones build for FlamMap and avoids compiling the GUI or NinjaFoam. gisinternals.com builds gdal and most of the dependencies needed for WindNinja. Boost is the only dependency that needs to be built from source. These instructions were tested on MSVC 2017. 
+This is a bare bones build for FlamMap and avoids compiling the GUI or NinjaFoam. gisinternals.com builds GDAL and most of the dependencies needed for WindNinja. Boost is the only dependency that needs to be built from source. These instructions were tested on MSVC 2017. 
 
 ## Download GDAL from gisinternals.com
 
