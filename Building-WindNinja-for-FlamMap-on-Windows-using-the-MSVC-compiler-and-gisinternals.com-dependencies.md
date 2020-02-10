@@ -1,4 +1,4 @@
-This is a bare bones build for FlamMap and avoids compiling the GUI or NinjaFoam. gisinternals.com builds GDAL and most of the dependencies needed for WindNinja. Boost is the only dependency that needs to be built from source. These instructions were tested on MSVC 2017. 
+This is a bare bones 64-bit build for FlamMap and avoids compiling the GUI or NinjaFoam. gisinternals.com builds GDAL and most of the dependencies needed for WindNinja. Boost is the only dependency that needs to be built from source. These instructions were tested on MSVC 2017. 
 
 ## Download GDAL from gisinternals.com
 
@@ -20,7 +20,7 @@ Your `GIS_INTERNALS_HOME` value will point to `C:\src\x64\release-1600-x64`.
 
 `bootstrap`
 
-For 64-bit, run:
+run:
 
 `bjam install --prefix=C:/src/x64 --with-date_time --with-program_options --with-test --type=complete --toolset=msvc-10.0 address-model=64`
 
