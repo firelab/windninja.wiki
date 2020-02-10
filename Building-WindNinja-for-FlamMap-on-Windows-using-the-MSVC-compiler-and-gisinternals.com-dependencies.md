@@ -32,7 +32,7 @@ Download Git: https://git-scm.com/downloads
 
 `cd` into `\build64` and run:
 
-`cmake-gui ../`
+`cmake-gui ..\windninja`
 
 1. Click `Configure`.
 2. Check `USE_GIS_INTERNALS`.
