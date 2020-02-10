@@ -28,9 +28,9 @@ For 64-bit, run:
 
 Note: in order to generate a proper NINJA_SCM_VERSION value, git must be installed and GITCOMMAND must be set.
 
-Downloads: https://git-scm.com/downloads
+Download Git: https://git-scm.com/downloads
 
-`cd` into `C:\src\windninja\build32` or `\build64` and run:
+`cd` into `\build64` and run:
 
 `cmake-gui ../`
 
