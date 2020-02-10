@@ -2,7 +2,7 @@ gisinternals.com builds gdal and most of the dependencies needed for WindNinja. 
 
 ## Download GDAL from gisinternals.com
 
-You can choose the proper architecture (x86 or amd64) and compiler version (MSVC 2008-2013).
+You can choose the proper architecture (x86 or amd64) and compiler version (MSVC 2008-2017).
 
 1. Download the proper package from [here](http://gisinternals.com/sdk.php).
 2. Unzip the package into a known place, such as `C:\src\x64`
