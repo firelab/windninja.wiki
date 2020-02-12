@@ -22,7 +22,7 @@ Your `GIS_INTERNALS_HOME` value will point to `C:\src\x64\release-1600-x64`.
 
 run:
 
-`bjam install --prefix=C:/src/x64 --with-date_time --with-program_options --with-test --type=complete --toolset=msvc-10.0 address-model=64`
+`b2 install --prefix=C:/src/x64 --with-date_time --with-program_options --with-test --build-type=complete --toolset=msvc-14.1 address-model=64`
 
 ## Build WindNinja
 
