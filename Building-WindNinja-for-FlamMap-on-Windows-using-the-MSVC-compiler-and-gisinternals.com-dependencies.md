@@ -24,9 +24,11 @@ You should now see several `libboost*.lib` files in `x64\lib` and a `boost-1_75`
 
 
 ## Build WindNinja
+Clone the WindNinja repo to `C:\src_msvc2019\windninja`. This will clone to a folder called `windninja`. Create another folder at the same level as the cloned repo called `build64`. This is where we will build WindNinja. You now have a path called `C:\src_msvc2019\windninja\windninja` and a path called `C:\src_msvc2019\windninja\build64`.
+
 `cd` into the WindNinja source tree and checkout the msvc2019 branch:
 
-git checkout msvc2019
+`git checkout msvc2019`
 
 `cd` into `\build64` and run:
 
