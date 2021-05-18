@@ -2,7 +2,7 @@ This is a 64-bit build for FlamMap and avoids compiling the GUI. gisinternals.co
 
 ## Download GDAL from gisinternals.com
 
-Choose the proper architecture (x86 or amd64) and compiler version (MSVC 2008-2019).
+Choose the proper architecture and compiler version (MSVC 2008-2019).
 
 1. Download the proper package from [here](https://www.gisinternals.com/sdk.php).
 2. Unzip the package into a known place, such as `C:\src_msvc2019\x64`
