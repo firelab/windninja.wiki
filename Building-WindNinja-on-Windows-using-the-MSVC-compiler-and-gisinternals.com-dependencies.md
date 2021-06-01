@@ -80,6 +80,5 @@ Downloads: https://git-scm.com/downloads
 10. Click `Configure`
 11. Set `FOAM_MINGW_PATH` to `C:/src/windninja/OpenFOAM-2.2.x/`
 12. Click `Generate`
-13. Set the Google Maps API key in `/data/map.htm`.
-14. Run `nmake` in the console
-15. Optionally run `nmake package`
+13. Run `nmake` in the console
+14. Optionally run `nmake package`
