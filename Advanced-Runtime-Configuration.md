@@ -27,7 +27,8 @@ Some default values can be altered at runtime using environment variables or loc
 * `NINJAFOAM_MESH_COUNT`: Specify the mesh count.
 * `WRITE_FOAM_FILES`: Exit normally at various stages of a simulation. Useful for debugging. 0 = generate the STL surface and write the OpenFOAM case files; 1 = write the mesh dict files, but do not generate the mesh; 2 = generate the mesh.
 * `NINJAFOAM_USE_GDALGRID` : If set to YES Sample a point cloud and create a 2-band GDALDataset of U and V values, use function SampleCloudGrid(), else: use function SampleCloud()
-* `NINJAFOAM_USE_SURFACE_TRANSFORM_POINTS` : if set to YES, will not use NinjaElevationToStl to create the output surface.
+* `NINJAFOAM_USE_SURFACE_TRANSFORM_POINTS` : If set to YES, will not use NinjaElevationToStl to create the output surface.
+* `NINJAFOAM_KEEP_ALL_TIMESTEPS` : If set to TRUE, will keep OpenFOAM case files for all timesteps of a multi-timestep simulation.
 
 ## Point Initialization
 
