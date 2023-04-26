@@ -29,6 +29,7 @@ Some default values can be altered at runtime using environment variables or loc
 * `NINJAFOAM_USE_GDALGRID` : If set to YES Sample a point cloud and create a 2-band GDALDataset of U and V values, use function SampleCloudGrid(), else: use function SampleCloud()
 * `NINJAFOAM_USE_SURFACE_TRANSFORM_POINTS` : If set to YES, will not use NinjaElevationToStl to create the output surface.
 * `NINJAFOAM_KEEP_ALL_TIMESTEPS` : If set to TRUE, will keep OpenFOAM case files for all timesteps of a multi-timestep simulation.
+* `WRITE_TURBULENCE`: If set to TRUE, will write turbulence output to KMZ.
 
 ## Point Initialization
 
