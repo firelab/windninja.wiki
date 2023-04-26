@@ -27,6 +27,5 @@ Developer Documentation
 * [[WindNinja Tests]]
 * [[Coding Style ]]
 * [[Scalar transport]]
-* [[OpenFOAM for win32]]
 * [[MesoWest API for WindNinja]]
 * [[Using the BoostTest Framework]]
