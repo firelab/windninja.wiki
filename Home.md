@@ -25,6 +25,7 @@ Developer Documentation
 * [[Building WindNinja for FlamMap on Windows using the MSVC compiler and gisinternals.com dependencies]]
 * [[Releasing WindNinja]]
 * [[WindNinja Tests]]
+* [[C API]]
 * [[Coding Style ]]
 * [[Scalar transport]]
 * [[MesoWest API for WindNinja]]
