@@ -11,6 +11,7 @@ User Documentation
 * [[Advanced Runtime Configuration]]
 * [Change log](https://github.com/firelab/windninja/blob/master/NEWS.md)
 * [[Point Sampling]]
+* [[griddedInitialization]]
 
 ### Weather Models
 
