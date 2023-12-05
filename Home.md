@@ -3,7 +3,7 @@ WindNinja
 
 Starting Points
 ---------------
-* [[Frequently Asked Questions]]
+* [Frequently Asked Questions](https://weather.firelab.org/windninja/faq.html)
 
 User Documentation
 ------------------
