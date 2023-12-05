@@ -29,5 +29,5 @@ Developer Documentation
 * [[C API]]
 * [[Coding Style ]]
 * [[Scalar transport]]
-* [[MesoWest API for WindNinja]]
+* [[Synoptic API for WindNinja]]
 * [[Using the BoostTest Framework]]
