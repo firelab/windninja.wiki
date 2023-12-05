@@ -28,6 +28,5 @@ Developer Documentation
 * [[WindNinja Tests]]
 * [[C API]]
 * [[Coding Style ]]
-* [[Scalar transport]]
 * [[Synoptic API for WindNinja]]
 * [[Using the BoostTest Framework]]
