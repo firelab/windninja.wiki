@@ -7,6 +7,7 @@ Some default values can be altered at runtime using environment variables or loc
 * `NINJA_FILL_DEM_NO_DATA`: Attempt to fill no data values without checking with the user.  This *will* overwrite your input DEM.
 * `CPL_DEBUG`: Turn on additional output useful for debugging. For example, `CPL_DEBUG = NINJAFOAM` will turn on messages related to the conservation of mass and momentum solver.
 * `WINDNINJA_DATA` : Specify the Windninja data path.
+* `CUSTOM_SRTM_API_KEY` : Set a custom OpenTopography API key for SRTM downloads. 
 
 
 ##### CPL_DEBUG Options
