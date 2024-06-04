@@ -7,7 +7,7 @@ _Note: These instructions are specific to Ubuntu 20.04, but building on other di
 
 Run `scripts/build_deps_ubuntu_2004.sh` to fetch, build, and install third party libraries.
 
-    cd windninja/scripts/ && ./build_deps.sh
+    cd windninja/scripts/ && ./build_deps_ubuntu_2004.sh
 
 ## Start CMake
 
