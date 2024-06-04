@@ -2,8 +2,11 @@
 
     git clone https://github.com/firelab/windninja.git 
 
+## Make sure you have C-Make and git installed before starting instructions.
+
 ## Install Third-Party Libraries
 _Note: These instructions are specific to Ubuntu 20.04, but building on other distributions is possible as well. See the steps in `scripts/build_deps_ubuntu_2004.sh`._
+
 
 Run `scripts/build_deps_ubuntu_2004.sh` to fetch, build, and install third party libraries.
 
