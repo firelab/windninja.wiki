@@ -91,3 +91,8 @@ This should build an executable called applyInit in $FOAM_RUN/../platforms/linux
 
 Be sure that `NINJAFOAM=ON` in CMake before building WindNinja.
 
+
+## Accessing Third-Party Data in WindNinja
+
+Some third-party data requires API keys for access. Because these keys have download limits associated with them, we require custom builds of WindNinja to acquire their own third-party keys. See [[Accessing third-party data]] for details.
+
