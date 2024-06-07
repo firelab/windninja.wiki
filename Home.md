@@ -24,6 +24,7 @@ Developer Documentation
 * [[Building WindNinja on Windows using the MSVC compiler]]
 * [[Building WindNinja on Windows using the MSVC compiler and gisinternals.com dependencies]]
 * [[Building WindNinja for FlamMap on Windows using the MSVC compiler and gisinternals.com dependencies]]
+* [[Accessing third-party data]]
 * [[Releasing WindNinja]]
 * [[WindNinja Tests]]
 * [[C API]]
