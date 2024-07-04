@@ -11,7 +11,7 @@ Installing
 * [[Building WindNinja on Linux]]
 * Preferred build method for Windows (requires MSVC 2010): [[Building WindNinja on Windows using the MSVC compiler and gisinternals.com dependencies]]
 * Limited Windows build with MSVC 2019 (no GUI): [[Building WindNinja for FlamMap on Windows using the MSVC compiler and gisinternals.com dependencies]]
-* Old Windows instructions (all dependencies built from source) [[Building WindNinja on Windows using the MSVC compiler]]
+* Old Windows instructions (all dependencies built from source): [[Building WindNinja on Windows using the MSVC compiler]]
 
 User Documentation
 ------------------
