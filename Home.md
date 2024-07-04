@@ -19,13 +19,10 @@ User Documentation
 ### Usage info
 * [[Advanced Runtime Configuration]]
 * [Change log](https://github.com/firelab/windninja/blob/master/NEWS.md)
+* [NOMADS Weather Models](https://github.com/firelab/windninja/blob/master/doc/nomads.md)
 * [[Point Sampling]]
 * [[griddedInitialization]]
 * [Frequently Asked Questions](https://weather.firelab.org/windninja/faq.html)
-
-### Weather Models
-
-* [NOMADS Weather Models](https://github.com/firelab/windninja/blob/master/doc/nomads.md)
 
 Developer Documentation
 -----------------------
