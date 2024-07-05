@@ -48,7 +48,7 @@ From `C:\src\x86\src\qt-everywhere-opensource-src-4.8.5` run:
 
 ## Build WindNinja
 
-The SRTM client API keys for the GUI and CLI must be set. Set the default keys for the CLI and GUI in lines 39, 41, and 47 of `srtmclient.cpp`.
+The SRTM client API keys for the GUI and CLI must be set. Set the default keys for the CLI in `cmake_cli.cpp` lines 56 and 58 and for the GUI in line 47 of `srtmclient.cpp`.
 
 Note: in order to generate a proper NINJA_SCM_VERSION value, git must be installed and GITCOMMAND must be set.
 
