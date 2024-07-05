@@ -18,6 +18,7 @@ User Documentation
 
 ### Usage info
 * [[Advanced Runtime Configuration]]
+* [[Accessing third-party data]]
 * [Change log](https://github.com/firelab/windninja/blob/master/NEWS.md)
 * [NOMADS Weather Models](https://github.com/firelab/windninja/blob/master/doc/nomads.md)
 * [[Point Sampling]]
@@ -26,7 +27,6 @@ User Documentation
 
 Developer Documentation
 -----------------------
-* [[Accessing third-party data]]
 * [[Releasing WindNinja]]
 * [[WindNinja Tests]]
 * [[C API]]
