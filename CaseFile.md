@@ -53,9 +53,13 @@ In code explanation:
    - casefile.cpp also has important information regarding how certain inputs are statically set. for example in order to get the bounding box for the DEM, we cannot access that through the WindNinjatree class in mainwindow because those are local variables in the class that handles the bounding box, so we set a static variable in casefile.cpp
 
    pointinitialization: 
+
    mainwindow.cpp - solve() - for scraping inputs to the config file  
+
    stationfetchwidget.cpp - scraping the input for if a user is downloading stations from the internet. things like scraping the "station_buffer_units"
+
    pointinput.cpp - generateFullFileList() - essentially filters all files that are .csv or under wx-station folders - these files we know are probably station files. This allows us to create the folder called "pointinitialization" in the gui which contains all possible station files. 
+
    WidgetDownloadDem.cpp - this is where we scrape and set static vars for an internet download of a DEM 
    ninja.cpp - handles all writing of vtk files to casefile.
 
