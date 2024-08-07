@@ -64,4 +64,4 @@ In code explanation:
    ninja.cpp - handles all writing of vtk files to casefile.
 
 
-- _Rui Zhang _
+**-Rui Zhang**
