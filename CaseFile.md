@@ -1,10 +1,10 @@
-Here is an overview of the CaseFile for WindNinja and how it works. 
+# Here is an overview of the CaseFile for WindNinja and how it works. 
 
 
 When WindNinja_cli is run from terminal, all possible options that are used in cli.cpp to run windninja are displayed. the casefile attempts to scrape and match gui input from the user to the cli options and put this in a config file. This file is user inputs. We will also scrape output vtk files for each run: 
 
 
-**GUI:**
+# **GUI:**
 
 **WindNinja Tree:**
 
@@ -35,7 +35,7 @@ Within the windninja GUI the solve page has a button called "Generate a CaseFile
    - a folder called weatherfile where the weatherfile that was used for a wx run is stored
    - output VTKs like before.
 
-**CLI:**
+# **CLI:**
 
    Same thing as GUI except: 
  
