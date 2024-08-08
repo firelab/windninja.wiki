@@ -5,7 +5,7 @@ When WindNinja_cli is run from terminal, all possible options that are used in c
 
 `https://github.com/firelab/windninja/commits/casefile/`
 
-# **GUI:**
+# **GUI Overview:**
 
 _**WindNinja Tree:**_
 
@@ -36,7 +36,7 @@ _**WXmodel initialization:**_
    - a folder called weatherfile where the weatherfile that was used for a wx run is stored
    - output VTKs like before.
 
-# **CLI:**
+# **CLI Overview:**
 
    Same thing as GUI except: 
  
