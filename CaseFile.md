@@ -42,7 +42,7 @@ _**WXmodel initialization:**_
  
    * instead of having a button there will be an option called "write_casefile" default is true 
    * For domain average runs there cannot be multiple runs unless you run multiple commands. For this casefile, each command you run will generate a zip. 
-   * For pointinitialization there will be no scraping of multiple stations because there is only one station file. This file will either be in the root of the zip or in a folder called "wx_station .. "  
+   * For pointinitialization there will be no scraping of multiple stations because there is only one station file. This file will either be in the root of the zip as a .csv or in a folder called "wx_station .. " - All station files are .csv  
  
 
 In code explanation: 
