@@ -6,11 +6,11 @@ When WindNinja_cli is run from terminal, all possible options that are used in c
 
 # **GUI:**
 
-**WindNinja Tree:**
+_**WindNinja Tree:**_
 
 Within the windninja GUI the solve page has a button called "Generate a CaseFile" it is default set to on. When it is on and solve is clicked, a zip file with naming conventions: DEM-{currenttime}.ninja is generated. The zip file will contain: 
 
-**Domain Average Run**
+_**Domain Average Run**_
 
  in the root of the zip there will be: 
 
@@ -21,7 +21,7 @@ Within the windninja GUI the solve page has a button called "Generate a CaseFile
          - within this folder, each run and it's settings so the dates of when it was run and the input speed, etc (in later iteration we can change it so that these run.cfg files are put in its corresponding time with the output vtk files).
 
 
-**point initialization:**
+_**point initialization:**_
    - the DEM 
    - config.cfg
    - a folder called "pointInitialization" 
@@ -29,7 +29,7 @@ Within the windninja GUI the solve page has a button called "Generate a CaseFile
         - a selectedstation.csv which contains the selected stations.
    - folders with the output vtks
 
-**WXmodel initialization:**
+_**WXmodel initialization:**_
    - the DEM
    - config.cfg 
    - a folder called weatherfile where the weatherfile that was used for a wx run is stored
@@ -47,7 +47,7 @@ Within the windninja GUI the solve page has a button called "Generate a CaseFile
 In code explanation: 
    All changes can be found within this area of code and commit nickname e6e167c (hash e6e167c5fb10f7406d7105ec6b5e7ad4f749252c) in the casefile branch, commit name "casefile full": 
 
-   **Casfile itself:**
+_   **Casefile itself:**_
    - inputs are all handled in mainwindow.cpp and cli.cpp for the command line
    - adding to the zip file itself is handled in casefile.cpp 
    - casefile.cpp also has important information regarding how certain inputs are statically set. for example in order to get the bounding box for the DEM, we cannot access that through the WindNinjatree class in mainwindow because those are local variables in the class that handles the bounding box, so we set a static variable in casefile.cpp
