@@ -3,6 +3,7 @@
 
 When WindNinja_cli is run from terminal, all possible options that are used in cli.cpp to run windninja are displayed. the casefile attempts to scrape and match gui input from the user to the cli options and put this in a config file. This file is user inputs. We will also scrape output vtk files for each run: 
 
+`https://github.com/firelab/windninja/commits/casefile/`
 
 # **GUI:**
 
