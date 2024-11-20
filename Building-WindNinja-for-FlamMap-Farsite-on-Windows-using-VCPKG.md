@@ -76,6 +76,8 @@ From the x64 Native Tools Command Prompt for VS 2022 command prompt, change into
 
 `git clone https://github.com/firelab/windninja.git`
 
+**NOTE: As of 11/19/2024, these instructions only work with the USE_VCPKG branch of WindNinja**
+
 Now create a build directory and change into that directory:
 
 `md build`
