@@ -68,7 +68,9 @@ make install should install all of the necessary WindNinja binaries and other fi
 
 You can now run the following command in terminal to execute the program:
 
-    WindNinja
+    WindNinja_cli
+
+For more information using the cli refer to http://firelab.github.io/windninja/pdf/CLI_instructions.pdf
 
 ## Set Environment Variables
 
