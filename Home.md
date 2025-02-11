@@ -8,7 +8,8 @@ Installing
 * Running on Linux or MacOS requires building from source (see below)
 
 ### Compiling from source
-* [Linux build](https://github.com/firelab/windninja/wiki/Building-WindNinja-on-Linux)
+* [Linux build GUI](https://github.com/firelab/windninja/wiki/Building-WindNinja-on-Linux-GUI)
+* [Linux build CLI](https://github.com/firelab/windninja/wiki/Building-WindNinja-on-Linux-CLI)
 * [Windows build for full WindNinja installer (used for Fire Lab releases and requires MSVC 2010)](https://github.com/firelab/windninja/wiki/Building-WindNinja-on-Windows-using-the-MSVC-compiler-and-gisinternals.com-dependencies)
 * [Limited Windows build with vcpkg for FlamMap](https://github.com/firelab/windninja/wiki/Building-WindNinja-for-FlamMap-Farsite-on-Windows-using-VCPKG)
 * [Limited Windows build with MSVC 2019 (no GUI)](https://github.com/firelab/windninja/wiki/Building-WindNinja-for-FlamMap-on-Windows-using-the-MSVC-compiler-and-gisinternals.com-dependencies)
