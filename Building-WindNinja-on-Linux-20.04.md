@@ -1,4 +1,4 @@
-Instructions for building the WindNinja GUI on Ubuntu 20.04 (latest version where the GUI is functional).
+Instructions for building the WindNinja CLI and GUI on Ubuntu 20.04.
 
 ## Make sure you have C-Make and git installed before starting instructions.
 
