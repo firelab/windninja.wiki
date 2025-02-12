@@ -12,7 +12,7 @@ _Note: These instructions are specific to Ubuntu 22.04, but building on other di
 
 Run `scripts/build_deps_ubuntu_2004.sh` to fetch, build, and install third party libraries.
 
-    cd windninja/scripts/ && ./build_deps_ubuntu_2004.sh
+    cd windninja/scripts/ && ./build_deps_ubuntu_2204.sh
 
 ## Start CMake
 
