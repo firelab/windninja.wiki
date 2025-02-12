@@ -10,7 +10,7 @@ _Note:  We are cloning from a branch and NOT the master, so some code may be out
 ## Install Third-Party Libraries
 _Note: These instructions are specific to Ubuntu 22.04, but building on other distributions is possible as well. See the steps in `scripts/build_deps_ubuntu_2204.sh`._
 
-Run `scripts/build_deps_ubuntu_2004.sh` to fetch, build, and install third party libraries.
+Run `scripts/build_deps_ubuntu_2204.sh` to fetch, build, and install third party libraries.
 
     cd windninja/scripts/ && ./build_deps_ubuntu_2204.sh
 
