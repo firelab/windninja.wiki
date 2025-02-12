@@ -80,7 +80,7 @@ As of WindNinja 2.2.0, the environment variable WINDNINJA_DATA must be set. This
 
 ## (Optional) Build the mass and momentum solver OpenFOAM libraries and executables
 
-If you want to use the conservation of mass and momentum solver, you will need to build some custom OpenFOAM libraries and executables. OpenFOAM 8 is installed when `build_deps_ubuntu_2004.sh` is run. You can test that it is installed with `blockMesh -help`. To build our custom libraries and executables run the following (be sure to adjust the path to the WindNinja source tree appropriately).
+If you want to use the conservation of mass and momentum solver, you will need to build some custom OpenFOAM libraries and executables. OpenFOAM 9 is installed when `build_deps_ubuntu_2204.sh` is run. You can test that it is installed with `blockMesh -help`. To build our custom libraries and executables run the following (be sure to adjust the path to the WindNinja source tree appropriately).
 
     mkdir -p $FOAM_RUN/../applications
     cp -r ~/src/wind/windninja/src/ninjafoam/* $FOAM_RUN/../applications
