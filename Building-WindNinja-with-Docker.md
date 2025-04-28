@@ -1,3 +1,4 @@
+# Creating a WindNinja Docker Image
 ## Get WindNinja Source
 Clone the WindNinja source code to your local machine.
 
@@ -8,8 +9,10 @@ Install Docker on your system.
 
     sudo apt install docker.io
 
-## Build the Docker Image
-Navigate to the source directory and build the docker image. This will build the Docker image with the tag windninja:latest
+## Build the WindNinja Docker Image
+_Note: The most up to date dockerfile is found in the master branch [here](https://github.com/firelab/windninja/blob/master/Dockerfile). Additionally, If you do not need OpenFOAM, remove lines [82-97](https://github.com/firelab/windninja/blob/master/Dockerfile#L82C1-L97C71)._
+
+Navigate to the source directory and build the docker image. This will build the Docker image with the tag windninja:latest. See [Dockerfile](https://github.com/firelab/windninja/blob/master/Dockerfile) for more.
 
     cd ~/src/wind/windninja 
     docker build -t windninja:latest .   
@@ -19,7 +22,7 @@ After the build is complete, confirm the image is available. It will be listed a
     sudo docker images
     
 
-## Running the WindNinja Docker Image
+## Run the WindNinja Docker Image
 _Note: While the CLI works, the GUI will require additional configuration as it needs access to a display._
 
 Run the docker image with bash enabled.    
@@ -30,6 +33,11 @@ Ensure the CLI was built properly. For more information on using the CLI, see [h
 
     WindNinja_cli
 
-## Running WindNinja Docker Image on HPC Cluster
+# Running WindNinja on an HPC Cluster
+## Build Singularity Image
+Convert the Docker image to a Singularity image
 
-I think we can have the information here as another section. Or we could include it elsewhere. My thoughts it you would explain converting the docker image to a singularity image, and some general guidelines to running it. 
+    singularity build windninja_latest.sif docker-daemon://windninja:latest
+
+## 
+
