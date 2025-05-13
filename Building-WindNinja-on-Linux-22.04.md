@@ -4,8 +4,9 @@ Instructions for building the WindNinja CLI on Ubuntu 22.04 (latest version wher
 
 ## Get WindNinja Source
 _Note:  We are cloning from a branch and NOT the master, so some code may be out of date._
+That being said, as the qt4 gui currently stands, the qt4 gui still opens and runs most WindNinja things. But it currently will hang without downloading for the "Download Elevation File" and the "Point Initialization" "Station Downloader" pages. So elevation files and point initialization data will need to be downloaded using the cli for now.
 
-    git clone -b qt4guiForUbuntu22o04 https://github.com/firelab/windninja.git 
+    git clone -b qt4guiForUbuntu22o04-updated https://github.com/firelab/windninja.git 
 
 ## Install Third-Party Libraries
 _Note: These instructions are specific to Ubuntu 22.04, but building on other distributions is possible as well. See the steps in `scripts/build_deps_ubuntu_2204.sh`._
