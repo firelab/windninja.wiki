@@ -12,8 +12,8 @@ That being said, as the qt4 gui currently stands, the qt4 gui still opens and ru
 Alternatively:
 
     git clone https://github.com/firelab/windninja.git 
-    cd windninja
-    git checkout qt4guiForUbuntu22o04-updated
+    cd windninja 
+    git checkout qt4guiForUbuntu22o04-updated 
 
 ## Install Third-Party Libraries
 _Note: These instructions are specific to Ubuntu 22.04, but building on other distributions is possible as well. See the steps in `scripts/build_deps_ubuntu_2204.sh`._
