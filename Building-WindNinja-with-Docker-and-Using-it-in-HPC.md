@@ -1,0 +1,160 @@
+# Creating a WindNinja Docker Image
+## Get WindNinja Source
+Clone the WindNinja source code to your local machine.
+
+    git clone https://github.com/firelab/windninja.git 
+
+## Install Docker
+Install Docker on your system.
+
+    sudo apt install docker.io
+
+## Build the WindNinja Docker Image
+_Note: The most up to date dockerfile is found in the master branch [here](https://github.com/firelab/windninja/blob/master/Dockerfile). Additionally, If you do not need OpenFOAM, remove lines [82-97](https://github.com/firelab/windninja/blob/master/Dockerfile#L82C1-L97C71)._
+
+Navigate to the source directory and build the docker image. This will build the Docker image with the tag windninja:latest. See [Dockerfile](https://github.com/firelab/windninja/blob/master/Dockerfile) for more.
+
+    cd ~/src/wind/windninja 
+    docker build -t windninja:latest .   
+
+After the build is complete, confirm the image is available. It will be listed as windninja.
+
+    sudo docker images
+    
+
+## Run the WindNinja Docker Image
+_Note: While the CLI works, the GUI will require additional configuration as it needs access to a display._
+
+Run the docker image with bash enabled.    
+
+    sudo docker run -it windninja /bin/bash
+
+Ensure the CLI was built properly. For more information on using the CLI, see [here](https://ninjastorm.firelab.org/windninja/tutorials/CLI_instructions.pdf).
+
+    WindNinja_cli
+
+# Running WindNinja on an HPC Cluster
+## Build Singularity Image
+Convert the Docker image to a Singularity image
+
+    singularity build windninja_latest.sif docker-daemon://windninja:latest
+
+## 
+## Slurm Script (windninja_minimal.sbatch)
+This script dynamically handles the task distribution using a loop inside srun.
+
+```
+#!/bin/bash
+#SBATCH --job-name=WindNinja_Minimal
+#SBATCH --output=windninja_%j.log
+#SBATCH --error=windninja_%j.err
+#SBATCH --nodes=4
+#SBATCH --ntasks-per-node=1
+#SBATCH --cpus-per-task=10
+#SBATCH --mem-per-cpu=2000
+
+# Variables
+WINDNINJA_SIF="/mnt/store2/wind_library/windninja_latest.sif"
+SHARED_STORAGE="/mnt/store2/wind_library/CONUS"
+LOCAL_DIR="/data/Conus"
+CONFIG_FILE="/test/base_cli.cfg"
+
+# Prepare local directories
+srun --exclusive mkdir -p ${LOCAL_DIR}
+srun --exclusive rsync -av --progress ${WINDNINJA_SIF} ${LOCAL_DIR}/
+srun --exclusive rsync -av --progress ${CONFIG_FILE} ${LOCAL_DIR}/
+
+# Folders to process
+FOLDERS=(0 1 2 3)
+
+# Loop through each folder and launch WindNinja
+for folder in "${FOLDERS[@]}"; do
+    echo "Starting WindNinja for folder ${folder} on node $(hostname)"
+    srun --exclusive -N1 -n1 singularity exec \
+        -B ${LOCAL_DIR}/${folder}:/output \
+        ${LOCAL_DIR}/windninja_latest.sif \
+        /test/run.sh ${folder} &
+done
+
+# Wait for all jobs to complete
+wait
+echo "All WindNinja runs completed."
+
+```
+
+## 
+## run.sh
+we need retain all SLURM environment variables and only unset specific ones if needed.
+```
+#!/bin/bash
+
+# Arguments
+FOLDER=$1
+
+# Variables
+OUTPUT_FOLDER="/output"
+CONFIG_FILE="/test/base_cli.cfg"
+LOG_FILE="${OUTPUT_FOLDER}/simulation.log"
+
+# === Keep Essential Exports ===
+export CPL_DEBUG=NINJAFOAM
+source /opt/openfoam8/etc/bashrc
+export OMPI_ALLOW_RUN_AS_ROOT=1
+export OMPI_ALLOW_RUN_AS_ROOT_CONFIRM=1
+export FOAM_USER_LIBBIN=/usr/local/lib/
+
+# === SET UNSET Logic ===
+SLURM_ENV=$(env | grep ^SLURM_)
+unset $(env | grep ^SLURM_ | cut -d= -f1)
+
+# Create output folder if it does not exist
+mkdir -p ${OUTPUT_FOLDER}
+
+# Run WindNinja
+echo "Starting WindNinja CLI run for folder ${FOLDER}..."
+WindNinja_cli ${CONFIG_FILE} > ${LOG_FILE} 2>&1
+EXIT_CODE=$?
+
+# Restore SLURM environment variables
+export ${SLURM_ENV}
+
+# Check if the run was successful
+if [ $EXIT_CODE -eq 0 ]; then
+    echo "WindNinja CLI run completed for folder ${FOLDER}."
+else
+    echo "WindNinja CLI run failed for folder ${FOLDER} with exit code $EXIT_CODE."
+    exit 1
+fi
+```
+
+## 
+## base_cli.cfg
+This is a basic CLI configuration file for WindNinja.
+```
+# for the momentum solver, need to uncomment out momentum_flag. And do the following:
+# otherwise, set any non $ symbol value to whatever you want, the $ symbol values will be replaced by the custom python script
+
+num_threads                = 9
+momentum_flag              = true
+elevation_file             = $dem_file
+initialization_method      = domainAverageInitialization
+input_speed                = 5.0
+input_speed_units          = mph
+input_direction            = $wind_dir
+input_wind_height          = 10.0
+units_input_wind_height    = m
+output_wind_height         = 10.0
+units_output_wind_height   = m
+mesh_resolution            = 120.0
+units_mesh_resolution      = m
+write_ascii_output         = true
+output_path                = $output_directory
+```
+
+##
+## Running the Job
+Submit the SLURM job:
+```
+sbatch windninja_minimal.sbatch
+```
+##
