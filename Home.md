@@ -4,7 +4,7 @@ WindNinja
 Installing
 ------------------
 ### Binaries
-* Windows users can find an installer at https://firelab.org/project/windninja
+* Windows users can find an installer at https://research.fs.usda.gov/firelab/products/dataandtools/windninja
 * Running on Linux or MacOS requires building from source (see below)
 
 ### Compiling from source
