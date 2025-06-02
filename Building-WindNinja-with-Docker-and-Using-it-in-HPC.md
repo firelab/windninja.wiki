@@ -54,31 +54,63 @@ This script dynamically handles the task distribution using a loop inside srun.
 #SBATCH --mem-per-cpu=2000
 
 # Variables
-WINDNINJA_SIF="/mnt/store2/wind_library/windninja_latest.sif"
-SHARED_STORAGE="/mnt/store2/wind_library/CONUS"
+WINDNINJA_SIF="/mnt/store2/temp/windninja_latest.sif"
+SHARED_STORAGE="/mnt/store2/temp/CONUS"
 LOCAL_DIR="/data/Conus"
-CONFIG_FILE="/test/base_cli.cfg"
+SCRIPT_DIR="/test"
 
 # Prepare local directories
 srun --exclusive mkdir -p ${LOCAL_DIR}
+srun --exclusive mkdir -p ${SCRIPT_DIR}
 srun --exclusive rsync -av --progress ${WINDNINJA_SIF} ${LOCAL_DIR}/
-srun --exclusive rsync -av --progress ${CONFIG_FILE} ${LOCAL_DIR}/
+srun --exclusive bash -c "rsync -av --progress /mnt/store2/temp/run.sh /test/"
+srun --exclusive bash -c "rsync -av --progress /mnt/store2/temp/base_cli.cfg /test/"
+echo ".sif file and scripts copied to all compute nodes."
 
-# Folders to process
+# Collect all folders into a task queue
+task_queue=()
 FOLDERS=(0 1 2 3)
 
-# Loop through each folder and launch WindNinja
 for folder in "${FOLDERS[@]}"; do
-    echo "Starting WindNinja for folder ${folder} on node $(hostname)"
-    srun --exclusive -N1 -n1 singularity exec \
-        -B ${LOCAL_DIR}/${folder}:/output \
-        ${LOCAL_DIR}/windninja_latest.sif \
-        /test/run.sh ${folder} &
+    if [ -d "/mnt/store2/temp/CONUS/$folder" ]; then
+        task_queue+=("$folder")
+    fi
 done
 
-# Wait for all jobs to complete
+total_jobs=${#task_queue[@]}
+echo "Total folders to process: $total_jobs"
+
+# Process base-io directories using available nodes
+running_jobs=0
+job_index=0
+
+while [ $job_index -lt $total_jobs ] || [ $running_jobs -gt 0 ]; do
+    if [ $running_jobs -lt $((SLURM_NNODES * 4)) ] && [ $job_index -lt $total_jobs ]; then
+        echo "Launching batch of 4 jobs..."
+        for i in {0..3}; do
+            if [ $job_index -lt $total_jobs ]; then
+                folder="${task_queue[$job_index]}"
+                echo "Assigning folder $folder to task $i"
+                job_index=$((job_index + 1))
+
+                srun --exclusive -N1 -n1 bash -c "
+                    cp -r \"${SHARED_STORAGE}/${folder}\" \"${LOCAL_DIR}/\" &&
+                    if [ ! -d \"${LOCAL_DIR}/${folder}\" ]; then
+                        echo 'ERROR: Folder not found at ${LOCAL_DIR}/${folder}'; exit 1;
+                    fi &&
+                    singularity exec -B ${LOCAL_DIR}/${folder}:/output -B /test:/test ${LOCAL_DIR}/windninja_latest.sif /test/run.sh ${folder}
+                " &
+
+                ((running_jobs+=1))
+            fi
+        done
+    else
+        wait -n
+        ((running_jobs-=1))
+    fi
+done
 wait
-echo "All WindNinja runs completed."
+echo "All tasks completed."
 
 ```
 
@@ -94,6 +126,7 @@ FOLDER=$1
 # Variables
 OUTPUT_FOLDER="/output"
 CONFIG_FILE="/test/base_cli.cfg"
+MODIFIED_CONFIG="/test/base_cli_${FOLDER}.cfg"
 LOG_FILE="${OUTPUT_FOLDER}/simulation.log"
 
 # === Keep Essential Exports ===
@@ -110,9 +143,16 @@ unset $(env | grep ^SLURM_ | cut -d= -f1)
 # Create output folder if it does not exist
 mkdir -p ${OUTPUT_FOLDER}
 
+# Substitute variables in base_cli.cfg (excluding wind_dir)
+DEM_PATH="/output/dems_folder/dem0/dem0.tif"
+sed \
+  -e "s|\$dem_file|${DEM_PATH}|g" \
+  -e "s|\$output_directory|${OUTPUT_FOLDER}|g" \
+  ${CONFIG_FILE} > ${MODIFIED_CONFIG}
+
 # Run WindNinja
 echo "Starting WindNinja CLI run for folder ${FOLDER}..."
-WindNinja_cli ${CONFIG_FILE} > ${LOG_FILE} 2>&1
+WindNinja_cli ${MODIFIED_CONFIG} > ${LOG_FILE} 2>&1
 EXIT_CODE=$?
 
 # Restore SLURM environment variables
@@ -125,6 +165,20 @@ else
     echo "WindNinja CLI run failed for folder ${FOLDER} with exit code $EXIT_CODE."
     exit 1
 fi
+
+# === Sync and Clean Up ===
+start_time=$(date +%s)
+
+rm -r "${LOCAL_DIR}/${FOLDER}/dems_folder/dem0/NINJA"* 2>/dev/null
+cp -r "${LOCAL_DIR}/${FOLDER}/dems_folder/dem0/mass" "${SHARED_STORAGE}/${FOLDER}/dems_folder/dem0/"
+cp -r "${LOCAL_DIR}/${FOLDER}/dems_folder/dem0/momentum" "${SHARED_STORAGE}/${FOLDER}/dems_folder/dem0/"
+cp -r "${LOCAL_DIR}/${FOLDER}/simulation.log" "${SHARED_STORAGE}/${FOLDER}/simulation.log"
+
+end_time=$(date +%s)
+echo "Syncing results back to shared storage after NINJAFOAM Directory Removal for folder ${FOLDER}... execution time = $((end_time - start_time)) seconds"
+
+echo "Cleaning up local directory: ${LOCAL_DIR}/${FOLDER}"
+rm -rf "${LOCAL_DIR}/${FOLDER}"
 ```
 
 ## 
@@ -140,7 +194,7 @@ elevation_file             = $dem_file
 initialization_method      = domainAverageInitialization
 input_speed                = 5.0
 input_speed_units          = mph
-input_direction            = $wind_dir
+input_direction            = 0
 input_wind_height          = 10.0
 units_input_wind_height    = m
 output_wind_height         = 10.0
