@@ -35,3 +35,4 @@ Developer Documentation
 * [[Coding Style ]]
 * [[Synoptic API for WindNinja]]
 * [[Using the BoostTest Framework]]
+* [[Building WindNinja with Docker and Using it in HPC]]
