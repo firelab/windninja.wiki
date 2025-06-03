@@ -38,10 +38,9 @@ Ensure the CLI was built properly. For more information on using the CLI, see [h
 Convert the Docker image to a Singularity image
 
     singularity build windninja_latest.sif docker-daemon://windninja:latest
-
-## 
-## Slurm Script (windninja_minimal.sbatch)
-This script dynamically handles the task distribution using a loop inside srun.
+ 
+## Example Slurm Script (windninja_minimal.sbatch)
+This script dynamically handles the task distribution using a loop inside srun. 
 
 ```
 #!/bin/bash
@@ -114,9 +113,14 @@ echo "All tasks completed."
 
 ```
 
-## 
-## run.sh
-we need retain all SLURM environment variables and only unset specific ones if needed.
+To run this script, use the command: 
+```
+sbatch windninja_minimal.sbatch
+```
+
+## Example Run Script (run.sh)
+We need retain all SLURM environment variables and only unset specific ones if needed. For example, openFOAM will not work if the environment variables are not set each run. 
+
 ```
 #!/bin/bash
 
@@ -181,8 +185,8 @@ echo "Cleaning up local directory: ${LOCAL_DIR}/${FOLDER}"
 rm -rf "${LOCAL_DIR}/${FOLDER}"
 ```
 
-## 
-## base_cli.cfg
+ 
+## Example Configuration File (base_cli.cfg)
 This is a basic CLI configuration file for WindNinja.
 ```
 # for the momentum solver, need to uncomment out momentum_flag. And do the following:
@@ -204,11 +208,3 @@ units_mesh_resolution      = m
 write_ascii_output         = true
 output_path                = $output_directory
 ```
-
-##
-## Running the Job
-Submit the SLURM job:
-```
-sbatch windninja_minimal.sbatch
-```
-##
