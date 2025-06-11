@@ -14,6 +14,7 @@ Installing
 * [Limited Windows build with vcpkg for FlamMap](https://github.com/firelab/windninja/wiki/Building-WindNinja-for-FlamMap-Farsite-on-Windows-using-VCPKG)
 * [Limited Windows build with MSVC 2019 (no GUI)](https://github.com/firelab/windninja/wiki/Building-WindNinja-for-FlamMap-on-Windows-using-the-MSVC-compiler-and-gisinternals.com-dependencies)
 * [Old Windows instructions (all dependencies built from source)](https://github.com/firelab/windninja/wiki/Building-WindNinja-on-Windows-using-the-MSVC-compiler)
+* [[Building WindNinja with Docker and Using it in HPC]]
 
 User Documentation
 ------------------
@@ -35,4 +36,3 @@ Developer Documentation
 * [[Coding Style ]]
 * [[Synoptic API for WindNinja]]
 * [[Using the BoostTest Framework]]
-* [[Building WindNinja with Docker and Using it in HPC]]
