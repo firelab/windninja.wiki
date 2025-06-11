@@ -52,26 +52,26 @@ This script dynamically handles the task distribution using a loop inside srun.
 #SBATCH --cpus-per-task=10
 #SBATCH --mem-per-cpu=2000
 
-# Variables
-WINDNINJA_SIF="/mnt/store2/temp/windninja_latest.sif"
-SHARED_STORAGE="/mnt/store2/temp/CONUS"
-LOCAL_DIR="/data/Conus"
-SCRIPT_DIR="/test"
+### === USER-DEFINED PATHS === ###
+WINDNINJA_SIF="/mnt/store2/temp/windninja_latest.sif"    # Path to .sif container
+SHARED_STORAGE="/mnt/store2/temp/CONUS"                  # Input/Output directory (shared across nodes)
+LOCAL_DIR="/data/Conus"                                  # Temporary working directory (local to node)
+SCRIPT_DIR="/test"                                       # Where run.sh and config file will go
 
-# Prepare local directories
+### === CREATE LOCAL DIRS ON ALL NODES === ###
 srun --exclusive mkdir -p ${LOCAL_DIR}
 srun --exclusive mkdir -p ${SCRIPT_DIR}
 srun --exclusive rsync -av --progress ${WINDNINJA_SIF} ${LOCAL_DIR}/
-srun --exclusive bash -c "rsync -av --progress /mnt/store2/temp/run.sh /test/"
-srun --exclusive bash -c "rsync -av --progress /mnt/store2/temp/base_cli.cfg /test/"
+srun --exclusive bash -c "rsync -av --progress ${SCRIPT_DIR}/run.sh ${SCRIPT_DIR}/"
+srun --exclusive bash -c "rsync -av --progress ${SCRIPT_DIR}/base_cli.cfg ${SCRIPT_DIR}/"
 echo ".sif file and scripts copied to all compute nodes."
 
-# Collect all folders into a task queue
+### === DEFINE WHICH FOLDERS TO RUN === ###
 task_queue=()
-FOLDERS=(0 1 2 3)
+FOLDERS=(0 1 2 3)  # <<< USER: Update this list based on folder names
 
 for folder in "${FOLDERS[@]}"; do
-    if [ -d "/mnt/store2/temp/CONUS/$folder" ]; then
+    if [ -d "${SHARED_STORAGE}/${folder}" ]; then
         task_queue+=("$folder")
     fi
 done
@@ -79,27 +79,22 @@ done
 total_jobs=${#task_queue[@]}
 echo "Total folders to process: $total_jobs"
 
-# Process base-io directories using available nodes
+### === PROCESS TASK QUEUE === ###
 running_jobs=0
 job_index=0
 
 while [ $job_index -lt $total_jobs ] || [ $running_jobs -gt 0 ]; do
     if [ $running_jobs -lt $((SLURM_NNODES * 4)) ] && [ $job_index -lt $total_jobs ]; then
-        echo "Launching batch of 4 jobs..."
+        echo "Launching jobs..."
         for i in {0..3}; do
             if [ $job_index -lt $total_jobs ]; then
                 folder="${task_queue[$job_index]}"
-                echo "Assigning folder $folder to task $i"
                 job_index=$((job_index + 1))
 
                 srun --exclusive -N1 -n1 bash -c "
                     cp -r \"${SHARED_STORAGE}/${folder}\" \"${LOCAL_DIR}/\" &&
-                    if [ ! -d \"${LOCAL_DIR}/${folder}\" ]; then
-                        echo 'ERROR: Folder not found at ${LOCAL_DIR}/${folder}'; exit 1;
-                    fi &&
-                    singularity exec -B ${LOCAL_DIR}/${folder}:/output -B /test:/test ${LOCAL_DIR}/windninja_latest.sif /test/run.sh ${folder}
+                    singularity exec -B ${LOCAL_DIR}/${folder}:/output -B ${SCRIPT_DIR}:${SCRIPT_DIR} ${LOCAL_DIR}/windninja_latest.sif ${SCRIPT_DIR}/run.sh ${folder}
                 " &
-
                 ((running_jobs+=1))
             fi
         done
@@ -110,7 +105,6 @@ while [ $job_index -lt $total_jobs ] || [ $running_jobs -gt 0 ]; do
 done
 wait
 echo "All tasks completed."
-
 ```
 
 To run this script, use the command: 
@@ -124,45 +118,40 @@ We need retain all SLURM environment variables and only unset specific ones if n
 ```
 #!/bin/bash
 
-# Arguments
+### === USER-DEFINED VARIABLES === ###
 FOLDER=$1
-
-# Variables
-OUTPUT_FOLDER="/output"
-CONFIG_FILE="/test/base_cli.cfg"
+OUTPUT_FOLDER="/output"                          # << Do not change
+CONFIG_FILE="/test/base_cli.cfg"                 # << Do not change unless renamed
 MODIFIED_CONFIG="/test/base_cli_${FOLDER}.cfg"
 LOG_FILE="${OUTPUT_FOLDER}/simulation.log"
 
-# === Keep Essential Exports ===
+### === ENV SETUP (FOR MOMENTUM SOLVER) === ###
 export CPL_DEBUG=NINJAFOAM
 source /opt/openfoam8/etc/bashrc
 export OMPI_ALLOW_RUN_AS_ROOT=1
 export OMPI_ALLOW_RUN_AS_ROOT_CONFIRM=1
 export FOAM_USER_LIBBIN=/usr/local/lib/
 
-# === SET UNSET Logic ===
+### === TEMP UNSET SLURM ENV TO AVOID FOAM CONFLICT === ###
 SLURM_ENV=$(env | grep ^SLURM_)
 unset $(env | grep ^SLURM_ | cut -d= -f1)
 
-# Create output folder if it does not exist
 mkdir -p ${OUTPUT_FOLDER}
 
-# Substitute variables in base_cli.cfg (excluding wind_dir)
+### === USER: MODIFY IF DEM PATH CHANGES === ###
 DEM_PATH="/output/dems_folder/dem0/dem0.tif"
+
 sed \
   -e "s|\$dem_file|${DEM_PATH}|g" \
   -e "s|\$output_directory|${OUTPUT_FOLDER}|g" \
   ${CONFIG_FILE} > ${MODIFIED_CONFIG}
 
-# Run WindNinja
 echo "Starting WindNinja CLI run for folder ${FOLDER}..."
 WindNinja_cli ${MODIFIED_CONFIG} > ${LOG_FILE} 2>&1
 EXIT_CODE=$?
 
-# Restore SLURM environment variables
 export ${SLURM_ENV}
 
-# Check if the run was successful
 if [ $EXIT_CODE -eq 0 ]; then
     echo "WindNinja CLI run completed for folder ${FOLDER}."
 else
@@ -170,18 +159,15 @@ else
     exit 1
 fi
 
-# === Sync and Clean Up ===
+### === SYNC AND CLEANUP === ###
 start_time=$(date +%s)
-
 rm -r "${LOCAL_DIR}/${FOLDER}/dems_folder/dem0/NINJA"* 2>/dev/null
 cp -r "${LOCAL_DIR}/${FOLDER}/dems_folder/dem0/mass" "${SHARED_STORAGE}/${FOLDER}/dems_folder/dem0/"
 cp -r "${LOCAL_DIR}/${FOLDER}/dems_folder/dem0/momentum" "${SHARED_STORAGE}/${FOLDER}/dems_folder/dem0/"
 cp -r "${LOCAL_DIR}/${FOLDER}/simulation.log" "${SHARED_STORAGE}/${FOLDER}/simulation.log"
 
 end_time=$(date +%s)
-echo "Syncing results back to shared storage after NINJAFOAM Directory Removal for folder ${FOLDER}... execution time = $((end_time - start_time)) seconds"
-
-echo "Cleaning up local directory: ${LOCAL_DIR}/${FOLDER}"
+echo "Execution time = $((end_time - start_time)) seconds"
 rm -rf "${LOCAL_DIR}/${FOLDER}"
 ```
 
