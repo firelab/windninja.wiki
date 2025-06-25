@@ -12,7 +12,7 @@ cl /EHsc driver.cpp /I C:\src\windninja\windninja\src\ninja /link WindNinjadll.l
 ```
 
 ### More info and examples
-* See the [C API tutorial](https://ninjastorm.firelab.org/windninja_api/md_doc_doxygen_api_example.html) for additional information and examples.
+* See the [C API tutorial](https://ninjastorm.firelab.org/windninjaapi/md_doc_2doxygen_2api__example.html) for additional information and examples.
 * An example driver program:
 
 ```cpp
