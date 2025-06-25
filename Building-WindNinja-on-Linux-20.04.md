@@ -93,7 +93,7 @@ Notice the `/8/`, WindNinja's OpenFOAM BCs need to be selected for the correspon
 
 This should build an executable called `applyInit` in `$FOAM_RUN/../platforms/linux64GccDPOpt/bin` and a shared library called `libWindNinja.so` in `$FOAM_RUN/../platforms/linux64GccDPOpt/lib`.
 
-If you already have pre-built WindNinja OpenFOAM BCs, and a new version of WindNinja uses updated OpenFOAM BCs, they will need to be rebuilt. After removing the old contents of `$FOAM_RUN/../applications`, repeat the following:
+If you already have pre-built WindNinja OpenFOAM BCs, and a new version of WindNinja uses updated OpenFOAM BCs, they will need to be rebuilt. **_After removing the old contents of `$FOAM_RUN/../applications`_**, repeat the following:
 
     cp -r ~/src/wind/windninja/src/ninjafoam/8/* $FOAM_RUN/../applications
     cd $FOAM_RUN/../applications
