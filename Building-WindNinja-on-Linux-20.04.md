@@ -91,7 +91,24 @@ Notice the `/8/`, WindNinja's OpenFOAM BCs need to be selected for the correspon
     cd utility/applyInit
     wmake
 
-This should build an executable called applyInit in $FOAM_RUN/../platforms/linux64GccDPOpt/bin and a shared library called libWindNinja.so in $FOAM_RUN/../platforms/linux64GccDPOpt/lib.
+This should build an executable called `applyInit` in `$FOAM_RUN/../platforms/linux64GccDPOpt/bin` and a shared library called `libWindNinja.so` in `$FOAM_RUN/../platforms/linux64GccDPOpt/lib`.
+
+If you already have pre-built WindNinja OpenFOAM BCs, and a new version of WindNinja uses updated OpenFOAM BCs, they will need to be rebuilt. After removing the old contents of `$FOAM_RUN/../applications`, repeat the following:
+
+    cp -r ~/src/wind/windninja/src/ninjafoam/8/* $FOAM_RUN/../applications
+    cd $FOAM_RUN/../applications
+    wmake libso
+    cd utility/applyInit
+    wmake
+
+If the old copies of `$FOAM_RUN/../platforms/linux64GccDPOpt/bin/applyInit` and `$FOAM_RUN/../platforms/linux64GccDPOpt/lib/libWindNinja.so` are causing trouble when rebuilding the WindNinja OpenFOAM BCs, repeat the rebuilding process after starting completely fresh with the following:
+
+    cd $FOAM_RUN/../applications
+    wclean
+    cd utility/applyInit
+    wclean
+    rm $FOAM_RUN/../platforms/linux64GccDPOpt/bin/applyInit
+    rm $FOAM_RUN/../platforms/linux64GccDPOpt/lib/libWindNinja.so
 
 Be sure that `NINJAFOAM=ON` in CMake before building WindNinja.
 
