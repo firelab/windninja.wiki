@@ -14,7 +14,7 @@ Installing
 * [Limited Windows build with vcpkg for FlamMap](https://github.com/firelab/windninja/wiki/Building-WindNinja-for-FlamMap-Farsite-on-Windows-using-VCPKG)
 * [Limited Windows build with MSVC 2019 (no GUI)](https://github.com/firelab/windninja/wiki/Building-WindNinja-for-FlamMap-on-Windows-using-the-MSVC-compiler-and-gisinternals.com-dependencies)
 * [Old Windows instructions (all dependencies built from source)](https://github.com/firelab/windninja/wiki/Building-WindNinja-on-Windows-using-the-MSVC-compiler)
-* [Old build OpenFOAM 2.2.0 on Ubuntu 16.04 instructions](https://github.com/firelab/windninja/wiki/Building-WindNinja-on-Linux)
+* [Old build OpenFOAM 2.2.0 on Ubuntu 16.04 instructions](https://github.com/firelab/windninja/wiki/Building-WindNinja-on-Linux/507d3f7686933be983dbca53a299d9057fe3c166)
 * [[Building WindNinja with Docker and Using it in HPC]]
 
 User Documentation
