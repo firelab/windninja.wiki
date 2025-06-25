@@ -99,7 +99,7 @@ If you want to use the conservation of mass and momentum solver, you will need t
 
 This should build an executable called `applyInit` in `$FOAM_RUN/../platforms/linux64GccDPOpt/bin` and a shared library called `libWindNinja.so` in `$FOAM_RUN/../platforms/linux64GccDPOpt/lib`.
 
-If you already have pre-built WindNinja OpenFOAM BCs, and a new version of WindNinja uses updated OpenFOAM BCs, they will need to be rebuilt. After removing the old contents of `$FOAM_RUN/../applications`, repeat the following:
+If you already have pre-built WindNinja OpenFOAM BCs, and a new version of WindNinja uses updated OpenFOAM BCs, they will need to be rebuilt. **After removing the old contents of `$FOAM_RUN/../applications`**, repeat the following:
 
     cp -r ~/src/wind/windninja/src/ninjafoam/9/* $FOAM_RUN/../applications
     cd $FOAM_RUN/../applications
