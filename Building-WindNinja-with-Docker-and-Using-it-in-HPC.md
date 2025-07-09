@@ -48,22 +48,20 @@ This script dynamically handles the task distribution using a loop inside srun.
 #SBATCH --output=windninja_%j.log
 #SBATCH --error=windninja_%j.err
 #SBATCH --nodes=4
-#SBATCH --ntasks-per-node=1
+#SBATCH --ntasks-per-node=4
 #SBATCH --cpus-per-task=10
 #SBATCH --mem-per-cpu=2000
 
 ### === USER-DEFINED PATHS === ###
 WINDNINJA_SIF="/mnt/store2/temp/windninja_latest.sif"    # Path to .sif container
 SHARED_STORAGE="/mnt/store2/temp/CONUS"                  # Input/Output directory (shared across nodes)
-LOCAL_DIR="/data/Conus"                                  # Temporary working directory (local to node)
-SCRIPT_DIR="/test"                                       # Where run.sh and config file will go
+LOCAL_DIR="/data"                                        # Temporary working directory (local to node)
 
 ### === CREATE LOCAL DIRS ON ALL NODES === ###
 srun --exclusive mkdir -p ${LOCAL_DIR}
-srun --exclusive mkdir -p ${SCRIPT_DIR}
 srun --exclusive rsync -av --progress ${WINDNINJA_SIF} ${LOCAL_DIR}/
-srun --exclusive bash -c "rsync -av --progress ${SCRIPT_DIR}/run.sh ${SCRIPT_DIR}/"
-srun --exclusive bash -c "rsync -av --progress ${SCRIPT_DIR}/base_cli.cfg ${SCRIPT_DIR}/"
+srun --exclusive bash -c "rsync -av --progress ${SHARED_STORAGE}/run.sh ${LOCAL_DIR}/"
+srun --exclusive bash -c "rsync -av --progress ${SHARED_STORAGE}/base_cli.cfg ${LOCAL_DIR}/"
 echo ".sif file and scripts copied to all compute nodes."
 
 ### === DEFINE WHICH FOLDERS TO RUN === ###
@@ -93,7 +91,7 @@ while [ $job_index -lt $total_jobs ] || [ $running_jobs -gt 0 ]; do
 
                 srun --exclusive -N1 -n1 bash -c "
                     cp -r \"${SHARED_STORAGE}/${folder}\" \"${LOCAL_DIR}/\" &&
-                    singularity exec -B ${LOCAL_DIR}/${folder}:/output -B ${SCRIPT_DIR}:${SCRIPT_DIR} ${LOCAL_DIR}/windninja_latest.sif ${SCRIPT_DIR}/run.sh ${folder}
+                    singularity exec -B ${LOCAL_DIR}/${folder}:/output ${LOCAL_DIR}/windninja_latest.sif ${LOCAL_DIR}/run.sh ${folder}
                 " &
                 ((running_jobs+=1))
             fi
@@ -111,6 +109,10 @@ To run this script, use the command:
 ```
 sbatch windninja_minimal.sbatch
 ```
+Note: For each WindNinja run, 9 threads are set in the configuration file (base_cli.cfg). If your compute node has 40 cores, you can run 4 simulations in parallel, as each simulation requires 10 cores (1 simulation = 9 threads + 1 for SLURM overhead).
+Thus, for a node with 40 cores, the maximum number of simulations that can be run simultaneously is:
+40 cores ÷ 10 cores per simulation = 4 simulations
+Make sure to adjust the number of tasks per node accordingly based on the available cores in your system.
 
 ## Example Run Script (run.sh)
 We need retain all SLURM environment variables and only unset specific ones if needed. For example, openFOAM will not work if the environment variables are not set each run. 
@@ -121,8 +123,7 @@ We need retain all SLURM environment variables and only unset specific ones if n
 ### === USER-DEFINED VARIABLES === ###
 FOLDER=$1
 OUTPUT_FOLDER="/output"                          # << Do not change
-CONFIG_FILE="/test/base_cli.cfg"                 # << Do not change unless renamed
-MODIFIED_CONFIG="/test/base_cli_${FOLDER}.cfg"
+CONFIG_FILE="/data/base_cli.cfg"                 # << if your LOCAL_DIR="/data" in sbatch file
 LOG_FILE="${OUTPUT_FOLDER}/simulation.log"
 
 ### === ENV SETUP (FOR MOMENTUM SOLVER) === ###
@@ -136,18 +137,8 @@ export FOAM_USER_LIBBIN=/usr/local/lib/
 SLURM_ENV=$(env | grep ^SLURM_)
 unset $(env | grep ^SLURM_ | cut -d= -f1)
 
-mkdir -p ${OUTPUT_FOLDER}
-
-### === USER: MODIFY IF DEM PATH CHANGES === ###
-DEM_PATH="/output/dems_folder/dem0/dem0.tif"
-
-sed \
-  -e "s|\$dem_file|${DEM_PATH}|g" \
-  -e "s|\$output_directory|${OUTPUT_FOLDER}|g" \
-  ${CONFIG_FILE} > ${MODIFIED_CONFIG}
-
 echo "Starting WindNinja CLI run for folder ${FOLDER}..."
-WindNinja_cli ${MODIFIED_CONFIG} > ${LOG_FILE} 2>&1
+WindNinja_cli ${CONFIG_FILE} > ${LOG_FILE} 2>&1
 EXIT_CODE=$?
 
 export ${SLURM_ENV}
@@ -161,9 +152,7 @@ fi
 
 ### === SYNC AND CLEANUP === ###
 start_time=$(date +%s)
-rm -r "${LOCAL_DIR}/${FOLDER}/dems_folder/dem0/NINJA"* 2>/dev/null
-cp -r "${LOCAL_DIR}/${FOLDER}/dems_folder/dem0/mass" "${SHARED_STORAGE}/${FOLDER}/dems_folder/dem0/"
-cp -r "${LOCAL_DIR}/${FOLDER}/dems_folder/dem0/momentum" "${SHARED_STORAGE}/${FOLDER}/dems_folder/dem0/"
+cp -r "${LOCAL_DIR}/${FOLDER}/dems_folder" "${SHARED_STORAGE}/${FOLDER}/"
 cp -r "${LOCAL_DIR}/${FOLDER}/simulation.log" "${SHARED_STORAGE}/${FOLDER}/simulation.log"
 
 end_time=$(date +%s)
@@ -180,7 +169,7 @@ This is a basic CLI configuration file for WindNinja.
 
 num_threads                = 9
 momentum_flag              = true
-elevation_file             = $dem_file
+elevation_file             = /output/dems_folder/dem0/dem0.tif
 initialization_method      = domainAverageInitialization
 input_speed                = 5.0
 input_speed_units          = mph
@@ -192,5 +181,5 @@ units_output_wind_height   = m
 mesh_resolution            = 120.0
 units_mesh_resolution      = m
 write_ascii_output         = true
-output_path                = $output_directory
+output_path                = /output
 ```
