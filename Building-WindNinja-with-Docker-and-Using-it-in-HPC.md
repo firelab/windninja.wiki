@@ -169,7 +169,7 @@ This is a basic CLI configuration file for WindNinja.
 
 num_threads                = 9
 momentum_flag              = true
-elevation_file             = /output/dems_folder/dem0/dem0.tif
+elevation_file             = /output/dem0.tif
 initialization_method      = domainAverageInitialization
 input_speed                = 5.0
 input_speed_units          = mph
