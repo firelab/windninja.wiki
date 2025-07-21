@@ -152,7 +152,7 @@ fi
 
 ### === SYNC AND CLEANUP === ###
 start_time=$(date +%s)
-cp -r "${LOCAL_DIR}/${FOLDER}/dems_folder" "${SHARED_STORAGE}/${FOLDER}/"
+cp -r "${LOCAL_DIR}/${FOLDER}" "${SHARED_STORAGE}/"
 cp -r "${LOCAL_DIR}/${FOLDER}/simulation.log" "${SHARED_STORAGE}/${FOLDER}/simulation.log"
 
 end_time=$(date +%s)
