@@ -10,6 +10,7 @@ Installing
 ### Compiling from source
 * [Linux build – Ubuntu 20.04](https://github.com/firelab/windninja/wiki/Building-WindNinja-on-Linux-20.04)
 * [Linux build – Ubuntu 22.04 (limited GUI)](https://github.com/firelab/windninja/wiki/Building-WindNinja-on-Linux-22.04)
+* Linux build - Ubuntu 24.04 - coming soon
 * [Windows build for full WindNinja installer (used for Fire Lab releases and requires MSVC 2010)](https://github.com/firelab/windninja/wiki/Building-WindNinja-on-Windows-using-the-MSVC-compiler-and-gisinternals.com-dependencies)
 * [Limited Windows build with vcpkg for FlamMap](https://github.com/firelab/windninja/wiki/Building-WindNinja-for-FlamMap-Farsite-on-Windows-using-VCPKG)
 * [Limited Windows build with MSVC 2019 (no GUI)](https://github.com/firelab/windninja/wiki/Building-WindNinja-for-FlamMap-on-Windows-using-the-MSVC-compiler-and-gisinternals.com-dependencies)
