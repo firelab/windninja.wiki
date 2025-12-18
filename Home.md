@@ -3,7 +3,7 @@ WindNinja
 
 Installing
 ------------------
-We provide binaries for Windows, but require building from source for Linux and MacOS. We also support Docker.
+We provide binaries for Windows, but require building from source for Linux and MacOS. We also support [Docker]( https://github.com/firelab/windninja/blob/master/Dockerfile).
 
 ### Binaries
 * Windows users can find an installer at https://research.fs.usda.gov/firelab/products/dataandtools/windninja
@@ -20,8 +20,11 @@ NOTE: We are in the process of updating our dependencies to provide full support
 * [Limited Windows build with MSVC 2019 (no GUI)](https://github.com/firelab/windninja/wiki/Building-WindNinja-for-FlamMap-on-Windows-using-the-MSVC-compiler-and-gisinternals.com-dependencies)
 * [Old Windows instructions (all dependencies built from source)](https://github.com/firelab/windninja/wiki/Building-WindNinja-on-Windows-using-the-MSVC-compiler)
 * [Old build OpenFOAM 2.2.0 on Ubuntu 16.04 instructions](https://github.com/firelab/windninja/wiki/Building-WindNinja-on-Linux/507d3f7686933be983dbca53a299d9057fe3c166)
-* [[Building WindNinja with Docker and Using it in a HPC Environment]]
 * [[Building WindNinja on Windows with VCPKG]]
+
+### Docker
+* [Dockerfile]( https://github.com/firelab/windninja/blob/master/Dockerfile)
+* [[Building WindNinja with Docker and Using it in a HPC Environment]]
 
 User Documentation
 ------------------
