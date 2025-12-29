@@ -76,17 +76,18 @@ Cmake will automatically detect the vcpkg.json in the windninja directory and be
 **Step 4**
 
 After initial configuration, we can set out build options. Recommended settings are:
-    - CMAKE/BUILD_TYPE = release
-    - NINJA/NINJA_CLI = checked
-    - NINJA/NINJA_QTGUI = checked
-    - WITH/WITH_LCP_CLIENT = checked
-    - WITH/WITH_NOMADS_SUPPORT = checked
-    - Ungrouped Entries/ENABLE_GMTED = checked
-    - Ungrouped Entries/FIRELAB_PACKAGE = checked (if building installer)
-    - Ungrouped Entries/USE_VCPKG = checked
-    - Ungrouped Entries/STABILITY = checked
-    - BUILD/BUILD_FETCH_DEM = checked
-    - BUILD/BUILD_TESTING = unchecked
+
+- CMAKE/BUILD_TYPE = release
+- NINJA/NINJA_CLI = checked
+- NINJA/NINJA_QTGUI = checked
+- WITH/WITH_LCP_CLIENT = checked
+- WITH/WITH_NOMADS_SUPPORT = checked
+- Ungrouped Entries/ENABLE_GMTED = checked
+- Ungrouped Entries/FIRELAB_PACKAGE = checked (if building installer)
+- Ungrouped Entries/USE_VCPKG = checked
+- Ungrouped Entries/STABILITY = checked
+- BUILD/BUILD_FETCH_DEM = checked
+- BUILD/BUILD_TESTING = unchecked
 
 Re-configure the project and generate. Return to the terminal session in **Step 3** and run `ninja`. Once completed and if `FIRELAB_PACKAGE` was checked, run `ninja package`.
 
