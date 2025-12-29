@@ -69,7 +69,8 @@ Make a build folder and open CMake
 
 Configure the project. Select `Ninja` for the generator and `Specify toolchain for cross-compiling`
 
-Specify the path to your `vcpkg.cmake`. Ex: `C:/vcpkg/scripts/buildsystems/vcpkg.cmake` and select finish. This ensures CMake uses VCPKG as the package manager for the project. 
+Specify the path to your `vcpkg.cmake` and finish. Example path: `C:/vcpkg/scripts/buildsystems/vcpkg.cmake`. 
+This ensures CMake uses VCPKG as the package manager for the project. 
 
 Cmake will automatically detect the vcpkg.json in the windninja directory and begin to install the necessary dependencies. Since VCPKG builds dependencies from source, the configuration will take time and storage space. 
 
