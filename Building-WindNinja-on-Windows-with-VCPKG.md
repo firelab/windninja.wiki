@@ -76,7 +76,7 @@ Cmake will automatically detect the vcpkg.json in the windninja directory and be
 **Step 4**
 
 After initial configuration, we can set out build options. Recommended settings are:
-
+    - CMAKE/BUILD_TYPE = release
     - NINJA/NINJA_CLI = checked
     - NINJA/NINJA_QTGUI = checked
     - WITH/WITH_LCP_CLIENT = checked
