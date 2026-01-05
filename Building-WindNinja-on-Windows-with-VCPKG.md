@@ -63,11 +63,13 @@ Make a build tree directory and set VCPKG's environment variable
 
 `set VCPKG_BUILD_TREE_ROOT=C:\bt`
 
+Note: If the environment variable is not working, try add `--x-buildtrees-root=C:\bt` to the vcpkg install command. 
+
 Set into the repository and run VCPKG install. This will automatically use the vcpkg.json.
 
 `cd C:\windninja`
 
-`vcpkg install`
+`vcpkg install --clean-after-build`
 
 Note: The build tree directory needs to be set to prevent errors regarding long build paths when compiling QtWebEngine. 
 
