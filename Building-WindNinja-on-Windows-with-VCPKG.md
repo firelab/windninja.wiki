@@ -45,9 +45,9 @@ Select OK to close the dialogs.
 
 vcpkg is now set up for use on your machine.
 
-## Install Dependencies and Configure Project
+## Install Dependencies for Compilation
 
-These steps should be completed in the `x64 Native Tools Command Prompt for VS`. This ensures that CMake properly identifies what C++ compiler you are using. 
+These steps should be completed in the `x64 Native Tools Command Prompt for VS 2022`. 
 
 **Step 1**
 
@@ -57,22 +57,36 @@ Clone the WindNinja repo
 
 **Step 2**
 
-Make a build folder and open CMake
+Make a build tree directory and set VCPKG's environment variable
 
-`mkdir build`
+`mkdir C:\bt`
 
-`cd build`
+`set VCPKG_BUILD_TREE_ROOT=C:\bt`
 
-`cmake-gui ../path/to/windninja`
+Set into the repository and run VCPKG install. This will automatically use the vcpkg.json.
+
+`cd C:\windninja`
+
+`vcpkg install`
+
+Note: The build tree directory needs to be set to prevent errors regarding long build paths when compiling QtWebEngine. 
 
 **Step 3**
 
-Configure the project. Select `Ninja` for the generator and `Specify toolchain for cross-compiling`
+Create a build directory, set into it, and open the CMake GUI. 
+
+`mkdir C:\build`
+
+`cd C:\build`
+
+`cmake-gui ../windninja`
+
+Configure the project. Select `Ninja` for the generator and `Specify toolchain for cross-compiling`. Ninja was selected for fast compilation when testing the windows build. 
 
 Specify the path to your `vcpkg.cmake` and finish. Example path: `C:/vcpkg/scripts/buildsystems/vcpkg.cmake`. 
 This ensures CMake uses VCPKG as the package manager for the project. 
 
-Cmake will automatically detect the vcpkg.json in the windninja directory and begin to install the necessary dependencies. Since VCPKG builds dependencies from source, the configuration will take time and storage space. 
+Cmake will automatically detect the vcpkg.json in the windninja directory. Since we have already installed the dependencies, CMake will copy the dependencies in the vcpkg_installed directory in the build directory. This is where WindNinja will detect and grab all its dependencies. 
 
 **Step 4**
 
@@ -90,7 +104,7 @@ After initial configuration, we can set out build options. Recommended settings 
 - BUILD/BUILD_FETCH_DEM = checked
 - BUILD/BUILD_TESTING = unchecked
 
-Re-configure the project and generate. Return to the terminal session in **Step 3** and run `ninja`. Once completed and if `FIRELAB_PACKAGE` was checked, run `ninja package`.
+Select Generate. Return to the terminal session in **Step 3** and run `ninja`. Once completed and if `FIRELAB_PACKAGE` was checked, run `ninja package`.
 
 
 
