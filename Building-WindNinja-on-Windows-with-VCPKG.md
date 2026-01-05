@@ -71,7 +71,9 @@ Set into the repository and run VCPKG install. This will automatically use the v
 
 Note: The build tree directory needs to be set to prevent errors regarding long build paths when compiling QtWebEngine. 
 
-**Step 3**
+## Configure CMake and Compile WindNinja
+
+**Step 1**
 
 Create a build directory, set into it, and open the CMake GUI. 
 
@@ -88,7 +90,7 @@ This ensures CMake uses VCPKG as the package manager for the project.
 
 Cmake will automatically detect the vcpkg.json in the windninja directory. Since we have already installed the dependencies, CMake will copy the dependencies in the vcpkg_installed directory in the build directory. This is where WindNinja will detect and grab all its dependencies. 
 
-**Step 4**
+**Step 2**
 
 After initial configuration, we can set out build options. Recommended settings are:
 
