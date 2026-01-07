@@ -7,6 +7,8 @@ Git: https://git-scm.com/downloads
 
 Visual Studio 2022:
 
+These next steps should be completed in the `x64 Native Tools Command Prompt for VS 2022`. 
+
 ## Install and build vcpkg
 VCPKG is a free C/C++ package manager for acquiring and managing libraries maintained by Microsoft.
 
@@ -45,39 +47,34 @@ Select OK to close the dialogs.
 
 vcpkg is now set up for use on your machine.
 
-## Install Dependencies for Compilation
+## Install QT Dependencies
 
-These steps should be completed in the `x64 Native Tools Command Prompt for VS 2022`. 
+**Step 1**
+
+Download the online installer [here](https://my.qt.io/download). You will need to create a QT Account. 
+
+**Step 2**
+
+Navigate through Welcome, Login, and Open Source Obligations panels. Once at installation options, select custom installation at the bottom. Note the path specified for the QT installation. 
+
+Options to select:
+- Qt 6.9.3
+- Qt WebEngine for Qt 6.9.3
+- If storage is an issue, expand these options and deselect binaries for systems not needed, like MSVC 2022 ARM64, Android, etc. 
+
+Once finished, continue navigation and start the installation. 
+
+## Install Dependencies and Configure CMake
 
 **Step 1**
 
 Clone the WindNinja repo 
 
-`git clone -b GUI-Redesign https://github.com/firelab/windninja.git`
+`git clone -b GUI-Redesign-windows-refinement https://github.com/firelab/windninja.git`
 
 **Step 2**
 
-Make a build tree directory and set VCPKG's environment variable
-
-`mkdir C:\bt`
-
-`set VCPKG_BUILD_TREE_ROOT=C:\bt`
-
-Note: If the environment variable is not working, try add `--x-buildtrees-root=C:\bt` to the vcpkg install command. 
-
-Set into the repository and run VCPKG install. This will automatically use the vcpkg.json.
-
-`cd C:\windninja`
-
-`vcpkg install --clean-after-build`
-
-Note: The build tree directory needs to be set to prevent errors regarding long build paths when compiling QtWebEngine. 
-
-## Configure CMake and Compile WindNinja
-
-**Step 1**
-
-Create a build directory, set into it, and open the CMake GUI. 
+Create a build directory, navigate to it, and open CMake.
 
 `mkdir C:\build`
 
@@ -90,11 +87,15 @@ Configure the project. Select `Ninja` for the generator and `Specify toolchain f
 Specify the path to your `vcpkg.cmake` and finish. Example path: `C:/vcpkg/scripts/buildsystems/vcpkg.cmake`. 
 This ensures CMake uses VCPKG as the package manager for the project. 
 
-Cmake will automatically detect the vcpkg.json in the windninja directory. Since we have already installed the dependencies, CMake will copy the dependencies in the vcpkg_installed directory in the build directory. This is where WindNinja will detect and grab all its dependencies. 
+CMake will automatically detect the vcpkg.json in the windninja directory. It will begin installing the dependencies into `C:\path\to\build\vcpkg_installed`. 
 
-**Step 2**
+**Step 3**
 
-After initial configuration, we can set out build options. Recommended settings are:
+Since QT was not installed via VCPKG, a configuration error will occur asking for the QT_DIR environment variable. Set this to `C:\path\to\QT\6.9.3\msvc2022_64\lib\cmake\Qt6`. Do this again for the Qt6_DIR environment variable. 
+
+**Step 4**
+
+Now we are able to specify build options and generate. Recommended settings are:
 
 - CMAKE/BUILD_TYPE = release
 - NINJA/NINJA_CLI = checked
@@ -108,7 +109,7 @@ After initial configuration, we can set out build options. Recommended settings 
 - BUILD/BUILD_FETCH_DEM = checked
 - BUILD/BUILD_TESTING = unchecked
 
-Select Generate. Return to the terminal session in **Step 3** and run `ninja`. Once completed and if `FIRELAB_PACKAGE` was checked, run `ninja package`.
+Select Generate. In the terminal, run ninja in the build directory to start compilation. Once completed and if `FIRELAB_PACKAGE` was checked, run `ninja package`. This will generate the NSIS installer in the top level of the build directory. Run the installer and follow the steps to install WindNinja onto your system. 
 
 
 
