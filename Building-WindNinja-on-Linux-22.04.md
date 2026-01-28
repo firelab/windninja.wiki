@@ -13,6 +13,29 @@ Run `scripts/build_deps_ubuntu_2204.sh` to fetch, build, and install third party
 
     cd windninja/scripts/ && ./build_deps_ubuntu_2204.sh
 
+If building the GUI, download the Qt online installer found [here](https://my.qt.io/download). _Note: You will need to sign in/create a Qt account._
+
+Navigate to the `Download` tab and download the `Linux-x64` installer. Then run the installer.
+
+    ./path/to/qt-online-installer-linux-x64-4.10.0.run
+
+Follow installation steps to the `Installation Options` tab. Specify the installation path, deselect `Qt 6.x.x for desktop development`, and select `Custom installation` at the bottom. 
+
+In `Customize`, select the following options:
+- Qt 6.10.2
+    - Desktop
+    - Sources
+    - Additional Libraries
+        - Qt Position
+        - Qt WebChannel
+    - Qt Debug Information Files (If planning to build debug)
+- Qt WebEngine
+    - Debug Information Files (If planning to build debug)
+    - Desktop
+    - Sources
+
+Continue the installation steps until completed. 
+
 ## Start CMake
 
 Create a build directory outside the source tree. For example, if WindNinja is in `~/src/wind/windninja`: `mkdir ~/src/wind/build`.
@@ -31,13 +54,17 @@ The general procedure to be used in the cmake gui is to edit the "Value" fields 
 
 **CMake options:**
 
-Turn on the following option (NINJA_QTGUI cannot be turned on):
+Turn on the following option:
 
 * NINJA_CLI -- builds the WindNinja CLI
 
 If you plan to use the optional conservation of mass and momentum solver, set:
 
 * NINJAFOAM = ON
+
+If you are building the GUI, set:
+
+* QT_DIR = /path/to/Qt/6.10.1/gcc_64/lib/cmake/Qt6
 
 The CMake build has several other general options which can be set:
 
