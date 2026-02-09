@@ -10,6 +10,7 @@ We provide binaries for Windows, but require building from source for Linux and 
 * Running on Linux or MacOS requires building from source (see below)
 
 ### Compiling from source
+_Note: While compilation is available on the master branch, development is underway. There may be bugs, errors, or features missing until an official release is made._
 
 * [Windows build - Windows 10/11](https://github.com/firelab/windninja/wiki/Building-WindNinja-on-Windows-10-and-11)
 * Linux build - Ubuntu 24.04 - coming soon
