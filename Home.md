@@ -10,7 +10,6 @@ We provide binaries for Windows, but require building from source for Linux and 
 * Running on Linux or MacOS requires building from source (see below)
 
 ### Compiling from source
-NOTE: We are in the process of updating our dependencies to provide full support for Ubuntu 22.04, Ubuntu 24.04 and Windows 10/11. This includes modernizing our compilers, QT framework version, Windows package manager, and code. The end result will be a WindNinja with an improved GUI and better compilation support on Windows and Ubuntu - coming to the master branch Feburary 2026. 
 
 * Linux build - Ubuntu 24.04 - coming soon
 * [Linux build – Ubuntu 22.04 (limited GUI)](https://github.com/firelab/windninja/wiki/Building-WindNinja-on-Linux-22.04)
