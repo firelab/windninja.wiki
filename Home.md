@@ -13,7 +13,7 @@ We provide binaries for Windows, but require building from source for Linux and 
 
 * [Windows build - Windows 10/11](https://github.com/firelab/windninja/wiki/Building-WindNinja-on-Windows-10-and-11)
 * Linux build - Ubuntu 24.04 - coming soon
-* [Linux build – Ubuntu 22.04 (limited GUI)](https://github.com/firelab/windninja/wiki/Building-WindNinja-on-Linux-22.04)
+* [Linux build – Ubuntu 22.04](https://github.com/firelab/windninja/wiki/Building-WindNinja-on-Linux-22.04)
 
 ### Docker
 * [Dockerfile]( https://github.com/firelab/windninja/blob/master/Dockerfile)
