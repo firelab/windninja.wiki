@@ -11,9 +11,9 @@ We provide binaries for Windows, but require building from source for Linux and 
 
 ### Compiling from source
 
+* [Windows build - Windows 10/11](https://github.com/firelab/windninja/wiki/Building-WindNinja-on-Windows-with-VCPKG)
 * Linux build - Ubuntu 24.04 - coming soon
 * [Linux build – Ubuntu 22.04 (limited GUI)](https://github.com/firelab/windninja/wiki/Building-WindNinja-on-Linux-22.04)
-* [Windows build - Windows 10/11](https://github.com/firelab/windninja/wiki/Building-WindNinja-on-Windows-with-VCPKG)
 
 ### Docker
 * [Dockerfile]( https://github.com/firelab/windninja/blob/master/Dockerfile)
