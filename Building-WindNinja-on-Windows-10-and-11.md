@@ -35,7 +35,7 @@ This build directory is where all of the build-related files will be located (ex
 
     cd ~/src/wind/build && cmake-gui ../windninja
 
-Select configure to start the process of setting options and identifying locations of third party libraries, etc. If asked to "Specify the generator for this project" select `Ninja` and choose `Specify toolchain for cross-compiling`. Specify the toolchain path to your `vcpkg.cmake` and finish. For example, if VCPKG is installed at `C:/vcpkg` then `C:/vcpkg/scripts/buildsystems/vcpkg.cmake`. 
+Select configure to start the process of setting options and identifying locations of third party libraries, etc. If asked to "Specify the generator for this project" select `Ninja` and choose `Specify toolchain for cross-compiling`. Specify the toolchain path to your `vcpkg.cmake` and finish. For example, if VCPKG is installed at `C:/vcpkg` then the toolchain is `C:/vcpkg/scripts/buildsystems/vcpkg.cmake`. 
 
 During configuration, CMake will automatically detect the `vcpkg.json` in the windninja directory and begin installing dependencies into `C:\path\to\build\vcpkg_installed`. 
 
