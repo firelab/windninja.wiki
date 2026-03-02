@@ -13,7 +13,7 @@ Run `scripts/build_deps_ubuntu_2204.sh` to fetch, build, and install third party
 
     cd windninja/scripts/ && ./build_deps_ubuntu_2204.sh
 
-If building the GUI, download the Qt online installer found [here](https://my.qt.io/download). _Note: You will need to sign in/create a Qt account._
+If building the GUI, Qt 6.10.x is required. Download the Qt online installer found [here](https://my.qt.io/download). _Note: You will need to sign in/create a Qt account._
 
 Navigate to the `Download` tab and download the `Linux-x64` installer. Then run the installer.
 
@@ -64,7 +64,8 @@ If you plan to use the optional conservation of mass and momentum solver, set:
 
 If you are building the GUI, set:
 
-* QT_DIR = /path/to/Qt/6.10.1/gcc_64/lib/cmake/Qt6
+* QT_DIR = /path/to/Qt/6.10.x/gcc_64/lib/cmake/Qt6
+* QT6_DIR = /path/to/Qt/6.10.x/gcc_64/lib/cmake/Qt6
 
 The CMake build has several other general options which can be set:
 
