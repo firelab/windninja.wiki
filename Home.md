@@ -19,7 +19,7 @@ _Note: While compilation is available on the master branch, development is under
 ### Docker
 * [Dockerfile]( https://github.com/firelab/windninja/blob/master/Dockerfile)
 * [[Building the WindNinja Docker Image]]
-* [[Building WindNinja with Docker and Using it in HPC]]
+* [[Running WindNinja Containers in an HPC Environment]]
 
 ### Deprecated Build Instructions
 * [Linux build – Ubuntu 20.04](https://github.com/firelab/windninja/wiki/Building-WindNinja-on-Linux-20.04)
