@@ -4,7 +4,7 @@
 See the [Building the WindNinja Docker Image](https://github.com/firelab/windninja/wiki/Building-the-WindNinja-Docker-Image) page.
 
 ## Build the Singularity Image
-Convert the Docker image to a Singularity image
+Convert the Docker image to a Singularity image, for running on the HPC cluster:
 
     singularity build windninja_latest.sif docker-daemon://windninja:latest
  
