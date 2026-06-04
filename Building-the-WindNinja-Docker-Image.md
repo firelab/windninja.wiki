@@ -1,6 +1,6 @@
 # Creating a WindNinja Docker Image
 
-This page describes building and testing the WindNinja Docker image. See [Editing Running the WindNinja Docker Image in an HPC Environment](https://github.com/firelab/windninja/wiki/Building-the-WindNinja-Docker-Image), for running the Docker image on a cluster.
+This page describes building and testing the WindNinja Docker image. See [Editing Running the WindNinja Docker Image in an HPC Environment](https://github.com/firelab/windninja/wiki/Running-the-WindNinja-Docker-Image-in-an-HPC-Environment), for running the Docker image on a cluster.
 
 ## Get WindNinja Source
 Clone the WindNinja source code to your local machine.
