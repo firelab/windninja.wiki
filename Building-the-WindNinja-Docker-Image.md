@@ -42,14 +42,11 @@ Ensure the CLI was built properly. Need to also test that OpenFOAM works with mu
 Example Configuration File (test.cfg)
 ```
 ### for the momentum solver, need to uncomment out the momentum_flag
-
 num_threads                = 3  ## don't use too many, no more than the number of cores for momentum runs
 #momentum_flag             = true
 elevation_file             = /opt/src/windninja/data/missoula_valley.tif  # path to /windninja/data in the Docker image
 vegetation                 = brush  ## needs commented out if the dem is an lcp file
 mesh_choice                = coarse
-##mesh_resolution          = 200.0  ## can use instead of mesh_choice
-##units_mesh_resolution    = m
 initialization_method      = domainAverageInitialization
 input_speed                = 5.0
 input_speed_units          = mph
@@ -58,12 +55,8 @@ input_wind_height          = 20.0
 units_input_wind_height    = ft
 output_wind_height         = 20.0
 units_output_wind_height   = ft
-##write_goog_output        = true
 write_ascii_output         = true
-##write_shapefile_output   = true
-##write_pdf_output         = true
-##write_vtk_output         = true
-output_path                = .  # current directory, can also set it to a desired path in the Docker image
+output_path                = .  ## current directory, can also set it to a desired path in the Docker image
 ```
 
 Additional example `.cfg` files are available in `/windninja/data`. These can be used for both interactive testing and local execution, but file paths must be updated before use (e.g., to the correct locations within `/windninja/data`, or to `/input` and `/output` when using mounted directories in Docker).
