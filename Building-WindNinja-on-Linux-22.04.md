@@ -40,6 +40,10 @@ In `Customize`, select the following options:
 
 Continue the installation steps until completed. 
 
+When finished installing Qt, update `LD_LIBRARY_PATH` with the `QT_DIR` location:
+
+`export LD_LIBRARY_PATH=/path/to/Qt/6.10.x/gcc_64/lib:$LD_LIBRARY_PATH`
+
 ## Start CMake
 
 Create a build directory outside the source tree. For example, if WindNinja is in `~/src/wind/windninja`: `mkdir ~/src/wind/build`.
