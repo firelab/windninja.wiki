@@ -17,22 +17,26 @@ If building the GUI, Qt 6.10.x is required. Download the Qt online installer fou
 
 Navigate to the `Download` tab and download the `Linux-x64` installer. Then run the installer.
 
-    ./path/to/qt-online-installer-linux-x64-4.10.0.run
+    ./path/to/qt-online-installer-linux-x64-4.11.0.run
 
 Follow installation steps to the `Installation Options` tab. Specify the installation path, deselect `Qt 6.x.x for desktop development`, and select `Custom installation` at the bottom. 
 
 In `Customize`, select the following options:
-- Qt 6.10.2
-    - Desktop
-    - Sources
-    - Additional Libraries
-        - Qt Position
-        - Qt WebChannel
-    - Qt Debug Information Files (If planning to build debug)
-- Qt WebEngine
-    - Debug Information Files (If planning to build debug)
-    - Desktop
-    - Sources
+- Extensions
+    - Qt WebEngine
+        - Qt 6.10.3
+            - Debug Information Files (If planning to build debug)
+            - Desktop
+            - Sources
+- Qt for Development
+    - Qt
+        - Qt 6.10.3
+            - Desktop
+            - Sources
+            - Additional Libraries
+                - Qt Positioning
+                - Qt WebChannel
+            - Qt Debug Information Files (If planning to build debug)
 
 Continue the installation steps until completed. 
 
