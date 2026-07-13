@@ -13,8 +13,8 @@ We provide binaries for Windows, but require building from source for Linux and 
 _Note: While compilation is available on the master branch, development is underway. There may be bugs, errors, or features missing until an official release is made._
 
 * [Windows build - Windows 10/11](https://github.com/firelab/windninja/wiki/Building-WindNinja-on-Windows-10-and-11)
-* Linux build - Ubuntu 24.04 - coming soon
 * [Linux build – Ubuntu 22.04](https://github.com/firelab/windninja/wiki/Building-WindNinja-on-Linux-22.04)
+* Linux build - Ubuntu 24.04 - coming soon
 
 ### Docker
 * [Dockerfile]( https://github.com/firelab/windninja/blob/master/Dockerfile)
