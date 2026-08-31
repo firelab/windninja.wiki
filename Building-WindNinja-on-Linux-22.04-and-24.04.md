@@ -1,4 +1,4 @@
-Instructions for building the WindNinja CLI and GUI on Ubuntu 22.04
+Instructions for building the WindNinja CLI and GUI on Ubuntu 22.04 and 24.04
 
 ## Make sure you have C-Make and git installed before starting instructions.
 
