@@ -7,12 +7,18 @@ Instructions for building the WindNinja CLI and GUI on Ubuntu 22.04
     git clone https://github.com/firelab/windninja.git 
 
 ## Install Third-Party Libraries
-_Note: These instructions are specific to Ubuntu 22.04, but building on other distributions is possible as well. See the steps in `scripts/build_deps_ubuntu_2204.sh`._
+_Note: These instructions are specific to Ubuntu 22.04 and 24.04, but building on other distributions is possible as well. See the steps in `scripts/build_deps_ubuntu_2404.sh`._
 
-Run `scripts/build_deps_ubuntu_2204.sh` to fetch, build, and install third party libraries.
+Run the appropriate script below to fetch, build, and install the required third-party libraries.
 
-    cd windninja/scripts/ && ./build_deps_ubuntu_2204.sh
-
+Ubuntu 22.04
+```
+cd windninja/scripts/ && ./build_deps_ubuntu_2204.sh
+```
+Ubuntu 24.04
+```
+cd windninja/scripts/ && ./build_deps_ubuntu_2404.sh
+```
 ## Start CMake
 
 Create a build directory outside the source tree. For example, if WindNinja is in `~/src/wind/windninja`: `mkdir ~/src/wind/build`.
