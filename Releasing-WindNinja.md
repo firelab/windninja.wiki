@@ -1,4 +1,4 @@
-1. Create release branch (if needed). 
+1. Create release branch.
 2. Update the VERSION.md and NEWS.md files. 
 3. Create annotated tag (see annotated tag section [here](https://git-scm.com/book/en/v2/Git-Basics-Tagging)).
 4. Submit DigiCert production certificate to be an allowed indicator (needed if certificate is new).
