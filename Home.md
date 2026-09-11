@@ -38,6 +38,7 @@ User Documentation
 * [NOMADS Weather Models](https://github.com/firelab/windninja/blob/master/doc/nomads.md)
 * [[Point Sampling]]
 * [[griddedInitialization]]
+* [[Map Data Sources]]
 * [Frequently Asked Questions](https://ninjastorm.firelab.org/windninja/faq.html)
 
 Developer Documentation
