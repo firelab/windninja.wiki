@@ -1,5 +1,3 @@
-# Building WindNinja on Windows 10 and 11
-
 Build the 64-bit Release GUI and CLI with the mass-conservation solver. For CLI only, set `$gui = $false`. To add the momentum solver, set `$foam = $true`.
 
 ## 1. Set up your shell
